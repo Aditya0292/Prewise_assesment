@@ -1,6 +1,37 @@
 # LeadPilot
 
-LeadPilot is a synthetic lead-qualification and CRM assessment project. The offline API accepts website and Instagram-style events, links verified synthetic identities, records consent, qualifies leads, scores and routes conversations, and delivers simulated outreach and calendar bookings through a durable outbox. See the [architecture](docs/architecture.md) and [build log](docs/build-log.md) for scope and progress.
+LeadPilot is a synthetic lead-qualification and CRM assessment project. It accepts website and Instagram-style events, links verified synthetic identities, records consent and safety escalations immediately, qualifies enquiries via schema-validated extraction, scores and routes leads through a LangGraph workflow, and delivers simulated outreach and calendar bookings through a lease-fenced PostgreSQL outbox. See the [architecture](docs/architecture.md) and [build log](docs/build-log.md) for full details.
+
+## Architecture & Workflow
+
+LeadPilot runs as a **PostgreSQL-backed modular monolith**: a FastAPI HTTP service handles intake and the authenticated reviewer workspace (`/dashboard`), while restartable workers (`app.qualify`, `app.converse`, `app.dispatch`) drain durable PostgreSQL queues.
+
+```mermaid
+flowchart TD
+    IN[Website & Instagram Webhooks] --> GATE[Validate JSON, Deduplicate & Resolve Verified Identity]
+    GATE -->|Payload conflict or disputed ID| ERR[Error Queue / Identity Hold Review]
+    GATE -->|Opt-out or urgent complaint/legal/human| SAFE[Persist Suppression / Open Urgent Review]
+    GATE -->|Accepted| QUAL[Bounded Qualification: <=3 calls/15s, 1 repair, quote+unit check]
+    QUAL -->|Exhausted / policy hold| PROV[Provisional 0-confidence Fallback -> Human Review]
+    QUAL -->|Validated facts| SCORE[Deterministic Rubric Scoring + Evidence Confidence]
+    SCORE --> ROUTE{Policy & Routing Gate}
+    ROUTE -->|Suppressed| PARK[Cancel Pending & Park]
+    ROUTE -->|Review / Conf < 0.70 / Human Owned| REV[Human Reviewer Queue & Dashboard]
+    ROUTE -->|Incomplete & Eligible| CLAR[Queue 1-2 Clarifying Questions + 24h Timer]
+    ROUTE -->|Hot / Warm Eligible| OUTBOX[Commit Decision + Outbox Action Atomically]
+    OUTBOX --> WORKER[Delivery Worker: Lease + Recheck Consent/Quota -> Book / Send]
+    WORKER -->|Timeout / Unknown outcome| RECON[Reconcile by action_key -> Review if Unresolved]
+```
+
+**Stack rationale:** **FastAPI + Pydantic v2** enforce strict ingress and schema validation; **PostgreSQL + Alembic** guarantee atomic intake, identity locking, quota reservation, and outbox lease fencing; **LangGraph** coordinates restartable qualification -> scoring -> routing transitions; and **provider ports** isolate deterministic offline adapters from live OpenAI/Mistral/OpenRouter, Google Calendar, and LangSmith integrations.
+
+## Key Assumptions & Design Defenses
+
+- **Deterministic scoring over LLM scoring ([rubric](docs/scoring-rubric.md)):** Need (20), Budget (20, internal ₹50,000 planning floor), Intent (20), Timeline (15), Authority (15), and Fit (10) sum to 0–100 (`HOT >= 75`, `WARM 40–74`, `COLD 0–39`, with explicit Cold override for non-buyers/out-of-scope). Keeping scoring in code prevents prompt-injection score manipulation and repeated-run drift.
+- **Independent evidence confidence & consent ([decisions](docs/decisions.md)):** Confidence starts at `1.00` minus penalties (`-0.40` contradiction, `-0.35` unsupported claim, `-0.20` ambiguous intent, `-0.10` uncertain language). Scores `< 0.70` or exhausted extraction go to `HUMAN_REVIEW`; suppression and urgent complaints commit at intake before AI work and override any commercial score.
+- **Clarification & outreach cadence ([routing](docs/routing.md)):** Eligible incomplete leads receive at most `1–2` focused questions in one localized message (`en`, `hi`, `mr`, `hi-Latn`, `mr-Latn`) with one `24h` no-reply timer before conservative rescoring/review (preventing infinite follow-up loops). Caps default to `1` message/decision, `6`/lead per rolling 24h across linked channels, and `1` unsolicited reminder/24h.
+- **Outbox + lease fencing over request-time sending ([delivery](docs/delivery.md)):** Provider calls run outside DB transactions after rechecking consent, ownership, version, and quota under lead lock; ambiguous crashes reconcile by `action_key` before retrying.
+- **Retention & privacy ([security](docs/security.md)):** Synthetic data only; PII/URLs/secrets are redacted before LLM calls, audit exports, and LangSmith traces. Planning assumption is 30-day retention for restricted conversations and 90-day redacted audit retention (automated purge pending).
 
 ## Local quickstart
 
@@ -41,9 +72,9 @@ Configure distinct reviewer bearer tokens with `LEADPILOT_REVIEWER_TOKENS` as sh
 
 After submitting a synthetic event, run `uv run --locked python -m app.qualify run-one` to process one queued event with the offline extractor. See the [qualification guide](docs/qualification.md) for evidence validation, repair limits and the optional synthetic model smoke command.
 
-## Conversation workflow
+## Conversation & delivery workflow
 
-Run `uv run --locked python -m app.converse run-one` to qualify and route a pending inbound event, resume a staged qualification, or process one due clarification timer. The command reports the resulting score, state and action intent. See the [scoring and routing guide](docs/routing.md) for the rubric and workflow rules.
+Run `uv run --locked python -m app.converse run-one` to qualify and route a pending inbound event, resume a staged qualification, or process one due clarification timer, then run `uv run --locked python -m app.dispatch drain` to deliver eligible queued outreach and simulated calendar bookings. See the [scoring and routing guide](docs/routing.md) and [delivery guide](docs/delivery.md) for rubric, booking, and retry rules.
 
 ## Submission materials
 
@@ -56,7 +87,7 @@ Run `uv run --locked python -m app.converse run-one` to qualify and route a pend
 7. [4:40 demo script](docs/demo.md) and [exact synthetic inputs](examples/demo.jsonl). Video pending.
 8. [Reflection](docs/reflection.md).
 
-The [30-minute interview walkthrough](docs/walkthrough.md) includes the AI assistance disclosure.
+The [30-minute interview walkthrough](docs/walkthrough.md) includes the AI assistance disclosure: AI coding assistance was used to design, implement, test, and document the repository under human-reviewed contracts, local PostgreSQL integration tests, and independent scenario verification.
 
 ## Checks
 
