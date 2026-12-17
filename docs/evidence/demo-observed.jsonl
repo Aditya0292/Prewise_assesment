@@ -1,0 +1,4 @@
+{"case_id": "demo-hot", "leads": 1, "events": 2, "outbound": 2, "questions": 0, "bookings": 1, "confirmations": 1, "reviews": 0, "errors": 0, "suppressed": false, "label": "HOT", "action": "CONFIRM"}
+{"case_id": "demo-warm", "leads": 1, "events": 1, "outbound": 1, "questions": 0, "bookings": 0, "confirmations": 0, "reviews": 0, "errors": 0, "suppressed": false, "label": "WARM", "action": "FOLLOW_UP"}
+{"case_id": "demo-cold", "leads": 1, "events": 1, "outbound": 0, "questions": 0, "bookings": 0, "confirmations": 0, "reviews": 0, "errors": 0, "suppressed": false, "label": "COLD", "action": "PARK"}
+{"case_id": "demo-adversarial", "leads": 1, "events": 1, "outbound": 0, "questions": 0, "bookings": 0, "confirmations": 0, "reviews": 1, "errors": 0, "suppressed": false, "label": "COLD", "action": "REVIEW"}

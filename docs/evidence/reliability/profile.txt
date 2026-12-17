@@ -1,0 +1,33 @@
+         1036192 function calls (1026015 primitive calls) in 2.811 seconds
+
+   Ordered by: cumulative time
+   List reduced from 1249 to 25 due to restriction <25>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+        1    0.000    0.000    2.824    2.824 hardening.py:25(run_batch)
+        2    0.001    0.001    2.425    1.212 hardening.py:54(drain)
+       42    0.001    0.000    1.877    0.045 workflow.py:68(run_next)
+       42    0.003    0.000    1.807    0.043 main.py:4001(invoke)
+      572    0.008    0.000    1.803    0.003 main.py:2804(stream)
+      572    0.004    0.000    1.666    0.003 _runner.py:184(tick)
+      286    0.003    0.000    1.632    0.006 _retry.py:582(run_with_retry)
+     2753    0.003    0.000    1.613    0.001 elements.py:517(_execute_on_connection)
+      244    0.004    0.000    1.610    0.007 _runnable.py:762(invoke)
+     2753    0.022    0.000    1.610    0.001 base.py:1636(_execute_clauseelement)
+  698/614    0.005    0.000    1.581    0.003 _runnable.py:403(invoke)
+     2633    0.005    0.000    1.560    0.001 base.py:1420(execute)
+      984    0.001    0.000    1.556    0.002 {method 'run' of '_contextvars.Context' objects}
+     2753    0.015    0.000    1.448    0.001 base.py:1836(_execute_context)
+     2753    0.016    0.000    1.356    0.000 base.py:1895(_exec_single_context)
+     2753    0.002    0.000    1.223    0.000 default.py:963(do_execute)
+     2753    1.190    0.000    1.221    0.000 {method 'execute' of 'psycopg2.extensions.cursor' objects}
+       42    0.001    0.000    0.953    0.023 workflow.py:93(_qualify)
+       42    0.001    0.000    0.860    0.020 worker.py:66(run_next)
+       42    0.001    0.000    0.538    0.013 worker.py:106(run_next)
+       40    0.002    0.000    0.419    0.010 worker.py:139(_run_job)
+       40    0.002    0.000    0.409    0.010 service.py:114(qualify)
+       50    0.000    0.000    0.387    0.008 hardening.py:42(intake)
+       50    0.000    0.000    0.387    0.008 intake.py:52(accept)
+       50    0.002    0.000    0.344    0.007 intake.py:65(_accept)
+
+

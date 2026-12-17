@@ -1,0 +1,40 @@
+[
+  {
+    "events": 40,
+    "leads": 40,
+    "model_calls": 40,
+    "confirmed_sends": 40,
+    "pending": 0,
+    "decisions": 40,
+    "orphan_decisions": 0,
+    "max_job_age_ms": 2390.122,
+    "workers": 1,
+    "requests": 50,
+    "duplicates": 10,
+    "elapsed_ms": 2817.95,
+    "intake_ms": 387.495,
+    "intake_p50_ms": 8.105099987005815,
+    "intake_p95_ms": 9.412600003997795,
+    "worker_step_p50_ms": 57.756599999265745,
+    "worker_step_p95_ms": 61.82769998849835
+  },
+  {
+    "events": 40,
+    "leads": 40,
+    "model_calls": 40,
+    "confirmed_sends": 40,
+    "pending": 0,
+    "decisions": 40,
+    "orphan_decisions": 0,
+    "max_job_age_ms": 1882.577,
+    "workers": 5,
+    "requests": 50,
+    "duplicates": 10,
+    "elapsed_ms": 2281.236,
+    "intake_ms": 366.479,
+    "intake_p50_ms": 12.775100010912865,
+    "intake_p95_ms": 202.87480000115465,
+    "worker_step_p50_ms": 46.36560000653844,
+    "worker_step_p95_ms": 104.05420001188759
+  }
+]

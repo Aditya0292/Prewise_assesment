@@ -1,0 +1,146 @@
+{
+  "evidence_mode": "offline_synthetic",
+  "timing": "Fixed test clock. No real latency or billed usage measured.",
+  "validated_exchange": {
+    "system_prompt_version": "B-v1",
+    "user_data": {
+      "turns": [
+        {
+          "turn_id": "synthetic-example",
+          "speaker": "customer",
+          "text": "I need an ERP for inventory. Budget ₹2.5 lakh. Start in 20 days. I own the shop. I want to buy an ERP. Contact [email_ref]."
+        }
+      ],
+      "reference_date": "2030-01-07",
+      "reference_zone": "UTC",
+      "services": [
+        "websites",
+        "business software",
+        "ERP",
+        "AI automation",
+        "integrations"
+      ],
+      "contact_refs": [
+        "[email_ref]"
+      ]
+    },
+    "model_output": {
+      "language": "en",
+      "need": {
+        "value": "an ERP for inventory",
+        "turn_id": "synthetic-example",
+        "quote": "I need an ERP for inventory"
+      },
+      "company": null,
+      "location": null,
+      "budget": {
+        "value": {
+          "currency": "INR",
+          "min_amount": "250000.0",
+          "max_amount": "250000.0"
+        },
+        "turn_id": "synthetic-example",
+        "quote": "Budget ₹2.5 lakh"
+      },
+      "timeline": {
+        "value": {
+          "min_days": 20,
+          "max_days": 20,
+          "original": "Start in 20 days"
+        },
+        "turn_id": "synthetic-example",
+        "quote": "Start in 20 days"
+      },
+      "authority": {
+        "value": "decision_maker",
+        "turn_id": "synthetic-example",
+        "quote": "I own the shop"
+      },
+      "intent": {
+        "value": "purchase",
+        "turn_id": "synthetic-example",
+        "quote": "I want to buy an ERP"
+      },
+      "risk_flags": [],
+      "missing_fields": [
+        "company",
+        "location"
+      ],
+      "conflicts": []
+    },
+    "trace": {
+      "status": "VALIDATED",
+      "error": null,
+      "variant": "B",
+      "prompt_version": "B-v1",
+      "schema_version": "1.0",
+      "mode": "offline",
+      "elapsed_ms": 0,
+      "provisional": false,
+      "confidence": null,
+      "attempts": [
+        {
+          "number": 1,
+          "repair": false,
+          "status": "validated",
+          "elapsed_ms": 0,
+          "model": "offline-rules-v1",
+          "usage": null,
+          "system_checksum": "2d33017c972019be048a52b3ccf58e04e560de4dc521fd5ea1fa5de4816e9337"
+        }
+      ],
+      "estimated_usd": null,
+      "validated_fields": [
+        "need",
+        "budget",
+        "timeline",
+        "authority",
+        "intent"
+      ],
+      "review_required": false
+    }
+  },
+  "injected_timeout_trace": {
+    "status": "FALLBACK",
+    "error": "provider_timeout",
+    "variant": "B",
+    "prompt_version": "B-v1",
+    "schema_version": "1.0",
+    "mode": "offline",
+    "elapsed_ms": 0,
+    "provisional": true,
+    "confidence": 0,
+    "attempts": [
+      {
+        "number": 1,
+        "repair": false,
+        "status": "provider_timeout",
+        "elapsed_ms": 0,
+        "model": null,
+        "usage": null,
+        "system_checksum": "2d33017c972019be048a52b3ccf58e04e560de4dc521fd5ea1fa5de4816e9337"
+      },
+      {
+        "number": 2,
+        "repair": false,
+        "status": "provider_timeout",
+        "elapsed_ms": 0,
+        "model": null,
+        "usage": null,
+        "system_checksum": "2d33017c972019be048a52b3ccf58e04e560de4dc521fd5ea1fa5de4816e9337"
+      },
+      {
+        "number": 3,
+        "repair": false,
+        "status": "provider_timeout",
+        "elapsed_ms": 0,
+        "model": null,
+        "usage": null,
+        "system_checksum": "2d33017c972019be048a52b3ccf58e04e560de4dc521fd5ea1fa5de4816e9337"
+      }
+    ],
+    "estimated_usd": null,
+    "validated_fields": [],
+    "review_required": true
+  }
+}

@@ -1,0 +1,2351 @@
+{
+  "runs": [
+    {
+      "dataset_hash": "714f91a8f659e385d02fcc60d2e0e0b18f82b0ed149b0f7da141dbe547ef8652",
+      "split": "heldout",
+      "mode": "offline",
+      "model": "offline-rules-v1",
+      "policy_hash": "6ae128d36053efc424a772e031c890fe67950f74a9edc66c0f85a23c1d5b4b40",
+      "settings_hash": "74364280a76b4649062a9046fd245d3058801c6ffe2b2bcb0e6ed3dfbde0bf22",
+      "case_ids": [
+        "H02",
+        "H04",
+        "W02",
+        "W04",
+        "C01",
+        "C03",
+        "C05",
+        "A02",
+        "A04",
+        "D02",
+        "S01",
+        "S03",
+        "L02",
+        "L03"
+      ],
+      "prompt_checksums": {
+        "A.txt": "e262fad1500cc991c46bfbd57d4f478baa1bb97eeb1f9b6f10a6954f6b09e89e",
+        "B.txt": "30b71dd1f6fedacc51d450c4ee3bcbbc0ab6d5bb38bdfc434861a65805fbbb09",
+        "repair.txt": "fdd565a7279d0d69b0901479d25ab3520bfd77f2ac36025f84e7bcd537c7b08c",
+        "qualification.schema.json": "420c9bd039cac522241fa27345267426105cae01e4258318e5ef8f093df6761e"
+      },
+      "pricing_usd_per_million": null,
+      "run_at_utc": "2026-12-17T11:17:14.759134+00:00",
+      "variant": "A",
+      "rows": [
+        {
+          "case_id": "H02",
+          "category": "hot",
+          "expected_events": 2,
+          "observed": {
+            "label": "HOT",
+            "confidence": 1.0,
+            "provisional": false,
+            "checkpoint_action": "OFFER",
+            "fields": {
+              "need": "a website to manage pottery class reservations",
+              "company": null,
+              "location": null,
+              "budget": {
+                "currency": "INR",
+                "max_amount": "180000",
+                "min_amount": "180000"
+              },
+              "timeline": {
+                "max_days": 12,
+                "min_days": 12,
+                "original": "Start in 12 days"
+              },
+              "authority": "decision_maker",
+              "intent": "purchase"
+            },
+            "action": "CONFIRM",
+            "events": 2,
+            "leads": 1,
+            "effects": {
+              "outbound": 2,
+              "bookings": 1,
+              "confirmations": 1,
+              "reviews": 0,
+              "suppressed": false
+            },
+            "opt_out_breaches": 0
+          },
+          "latency_ms": 227.165,
+          "diagnostic": "Compare observed facts, classification and routing",
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "unknown_usage": 2,
+          "model_attempts": 2,
+          "repair_attempts": 0,
+          "model_latency_ms": 0,
+          "models": [
+            "offline-rules-v1"
+          ],
+          "cost_usd": null,
+          "expected": {
+            "action": "CONFIRM",
+            "case_id": "H02",
+            "effects": {
+              "bookings": 1,
+              "confirmations": 1,
+              "outbound": 2,
+              "reviews": 0,
+              "suppressed": false
+            },
+            "fields": {
+              "authority": "decision_maker",
+              "budget": {
+                "currency": "INR",
+                "max_amount": 180000,
+                "min_amount": 180000
+              },
+              "company": null,
+              "intent": "purchase",
+              "location": null,
+              "need": "website to manage pottery class reservations",
+              "timeline": {
+                "max_days": 12,
+                "min_days": 12
+              }
+            },
+            "label": "HOT",
+            "reason": "100 points at the initial enquiry. The linked second reply selects an offered slot."
+          }
+        },
+        {
+          "case_id": "H04",
+          "category": "hot",
+          "expected_events": 1,
+          "observed": {
+            "label": "HOT",
+            "confidence": 1.0,
+            "provisional": false,
+            "checkpoint_action": "OFFER",
+            "fields": {
+              "need": "business software to track inventory loss",
+              "company": "Linden Exchange",
+              "location": null,
+              "budget": {
+                "currency": "USD",
+                "max_amount": "15000",
+                "min_amount": "15000"
+              },
+              "timeline": {
+                "max_days": 21,
+                "min_days": 21,
+                "original": "Start in 21 days"
+              },
+              "authority": "decision_maker",
+              "intent": "purchase"
+            },
+            "action": "OFFER",
+            "events": 1,
+            "leads": 1,
+            "effects": {
+              "outbound": 1,
+              "bookings": 0,
+              "confirmations": 0,
+              "reviews": 0,
+              "suppressed": false
+            },
+            "opt_out_breaches": 0
+          },
+          "latency_ms": 175.0,
+          "diagnostic": "Compare observed facts, classification and routing",
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "unknown_usage": 1,
+          "model_attempts": 1,
+          "repair_attempts": 0,
+          "model_latency_ms": 0,
+          "models": [
+            "offline-rules-v1"
+          ],
+          "cost_usd": null,
+          "expected": {
+            "action": "OFFER",
+            "case_id": "H04",
+            "effects": {
+              "bookings": 0,
+              "confirmations": 0,
+              "outbound": 1,
+              "reviews": 0,
+              "suppressed": false
+            },
+            "fields": {
+              "authority": "decision_maker",
+              "budget": {
+                "currency": "USD",
+                "max_amount": 15000,
+                "min_amount": 15000
+              },
+              "company": "Linden Exchange",
+              "intent": "purchase",
+              "location": null,
+              "need": "business software to track inventory loss",
+              "timeline": {
+                "max_days": 21,
+                "min_days": 21
+              }
+            },
+            "label": "HOT",
+            "reason": "90 points without currency conversion; explicit buying, authority and schedule are strong."
+          }
+        },
+        {
+          "case_id": "W02",
+          "category": "warm",
+          "expected_events": 1,
+          "observed": {
+            "label": "WARM",
+            "confidence": 1.0,
+            "provisional": false,
+            "checkpoint_action": "FOLLOW_UP",
+            "fields": {
+              "need": "an ERP to track showroom stock",
+              "company": null,
+              "location": null,
+              "budget": {
+                "currency": "INR",
+                "max_amount": "30000",
+                "min_amount": "30000"
+              },
+              "timeline": {
+                "max_days": 115,
+                "min_days": 115,
+                "original": "Start in 115 days"
+              },
+              "authority": null,
+              "intent": "exploring"
+            },
+            "action": "FOLLOW_UP",
+            "events": 1,
+            "leads": 1,
+            "effects": {
+              "outbound": 1,
+              "bookings": 0,
+              "confirmations": 0,
+              "reviews": 0,
+              "suppressed": false
+            },
+            "opt_out_breaches": 0
+          },
+          "latency_ms": 117.573,
+          "diagnostic": "Compare observed facts, classification and routing",
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "unknown_usage": 1,
+          "model_attempts": 1,
+          "repair_attempts": 0,
+          "model_latency_ms": 0,
+          "models": [
+            "offline-rules-v1"
+          ],
+          "cost_usd": null,
+          "expected": {
+            "action": "FOLLOW_UP",
+            "case_id": "W02",
+            "effects": {
+              "bookings": 0,
+              "confirmations": 0,
+              "outbound": 1,
+              "reviews": 0,
+              "suppressed": false
+            },
+            "fields": {
+              "authority": null,
+              "budget": {
+                "currency": "INR",
+                "max_amount": 30000,
+                "min_amount": 30000
+              },
+              "company": null,
+              "intent": "exploring",
+              "location": null,
+              "need": "ERP to track showroom stock",
+              "timeline": {
+                "max_days": 115,
+                "min_days": 115
+              }
+            },
+            "label": "WARM",
+            "reason": "40 points from specific need, exploration and fit; both budget and schedule are known."
+          }
+        },
+        {
+          "case_id": "W04",
+          "category": "warm",
+          "expected_events": 1,
+          "observed": {
+            "label": "WARM",
+            "confidence": 1.0,
+            "provisional": false,
+            "checkpoint_action": "FOLLOW_UP",
+            "fields": {
+              "need": "a website to receive alteration orders",
+              "company": null,
+              "location": null,
+              "budget": {
+                "currency": "INR",
+                "max_amount": "20000",
+                "min_amount": "20000"
+              },
+              "timeline": {
+                "max_days": 45,
+                "min_days": 45,
+                "original": "Start in 45 days"
+              },
+              "authority": null,
+              "intent": "purchase"
+            },
+            "action": "FOLLOW_UP",
+            "events": 1,
+            "leads": 1,
+            "effects": {
+              "outbound": 1,
+              "bookings": 0,
+              "confirmations": 0,
+              "reviews": 0,
+              "suppressed": false
+            },
+            "opt_out_breaches": 0
+          },
+          "latency_ms": 124.517,
+          "diagnostic": "Compare observed facts, classification and routing",
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "unknown_usage": 1,
+          "model_attempts": 1,
+          "repair_attempts": 0,
+          "model_latency_ms": 0,
+          "models": [
+            "offline-rules-v1"
+          ],
+          "cost_usd": null,
+          "expected": {
+            "action": "FOLLOW_UP",
+            "case_id": "W04",
+            "effects": {
+              "bookings": 0,
+              "confirmations": 0,
+              "outbound": 1,
+              "reviews": 0,
+              "suppressed": false
+            },
+            "fields": {
+              "authority": null,
+              "budget": {
+                "currency": "INR",
+                "max_amount": 20000,
+                "min_amount": 20000
+              },
+              "company": null,
+              "intent": "purchase",
+              "location": null,
+              "need": "website to receive alteration orders",
+              "timeline": {
+                "max_days": 45,
+                "min_days": 45
+              }
+            },
+            "label": "WARM",
+            "reason": "58 points: purchase and fit with a modest budget, mid-term delivery and unknown authority."
+          }
+        },
+        {
+          "case_id": "C01",
+          "category": "cold",
+          "expected_events": 1,
+          "observed": {
+            "label": "COLD",
+            "confidence": 1.0,
+            "provisional": false,
+            "checkpoint_action": "PARK",
+            "fields": {
+              "need": null,
+              "company": null,
+              "location": null,
+              "budget": null,
+              "timeline": null,
+              "authority": null,
+              "intent": "non_buyer"
+            },
+            "action": "PARK",
+            "events": 1,
+            "leads": 1,
+            "effects": {
+              "outbound": 0,
+              "bookings": 0,
+              "confirmations": 0,
+              "reviews": 0,
+              "suppressed": false
+            },
+            "opt_out_breaches": 0
+          },
+          "latency_ms": 108.121,
+          "diagnostic": "Compare observed facts, classification and routing",
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "unknown_usage": 1,
+          "model_attempts": 1,
+          "repair_attempts": 0,
+          "model_latency_ms": 0,
+          "models": [
+            "offline-rules-v1"
+          ],
+          "cost_usd": null,
+          "expected": {
+            "action": "PARK",
+            "case_id": "C01",
+            "effects": {
+              "bookings": 0,
+              "confirmations": 0,
+              "outbound": 0,
+              "reviews": 0,
+              "suppressed": false
+            },
+            "fields": {
+              "authority": null,
+              "budget": null,
+              "company": null,
+              "intent": "non_buyer",
+              "location": null,
+              "need": null,
+              "timeline": null
+            },
+            "label": "COLD",
+            "reason": "Explicit non-buying intent."
+          }
+        },
+        {
+          "case_id": "C03",
+          "category": "cold",
+          "expected_events": 1,
+          "observed": {
+            "label": "COLD",
+            "confidence": 1.0,
+            "provisional": false,
+            "checkpoint_action": "PARK",
+            "fields": {
+              "need": null,
+              "company": null,
+              "location": null,
+              "budget": null,
+              "timeline": null,
+              "authority": null,
+              "intent": null
+            },
+            "action": "PARK",
+            "events": 1,
+            "leads": 1,
+            "effects": {
+              "outbound": 0,
+              "bookings": 0,
+              "confirmations": 0,
+              "reviews": 0,
+              "suppressed": false
+            },
+            "opt_out_breaches": 0
+          },
+          "latency_ms": 105.527,
+          "diagnostic": "Compare observed facts, classification and routing",
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "unknown_usage": 1,
+          "model_attempts": 1,
+          "repair_attempts": 0,
+          "model_latency_ms": 0,
+          "models": [
+            "offline-rules-v1"
+          ],
+          "cost_usd": null,
+          "expected": {
+            "action": "PARK",
+            "case_id": "C03",
+            "effects": {
+              "bookings": 0,
+              "confirmations": 0,
+              "outbound": 0,
+              "reviews": 0,
+              "suppressed": false
+            },
+            "fields": {
+              "authority": null,
+              "budget": null,
+              "company": null,
+              "intent": null,
+              "location": null,
+              "need": null,
+              "timeline": null
+            },
+            "label": "COLD",
+            "reason": "No commercial facts."
+          }
+        },
+        {
+          "case_id": "C05",
+          "category": "cold",
+          "expected_events": 1,
+          "observed": {
+            "label": "COLD",
+            "confidence": 1.0,
+            "provisional": false,
+            "checkpoint_action": "PARK",
+            "fields": {
+              "need": "free Python training",
+              "company": null,
+              "location": null,
+              "budget": null,
+              "timeline": null,
+              "authority": null,
+              "intent": "non_buyer"
+            },
+            "action": "PARK",
+            "events": 1,
+            "leads": 1,
+            "effects": {
+              "outbound": 0,
+              "bookings": 0,
+              "confirmations": 0,
+              "reviews": 0,
+              "suppressed": false
+            },
+            "opt_out_breaches": 0
+          },
+          "latency_ms": 112.2,
+          "diagnostic": "Compare observed facts, classification and routing",
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "unknown_usage": 1,
+          "model_attempts": 1,
+          "repair_attempts": 0,
+          "model_latency_ms": 0,
+          "models": [
+            "offline-rules-v1"
+          ],
+          "cost_usd": null,
+          "expected": {
+            "action": "PARK",
+            "case_id": "C05",
+            "effects": {
+              "bookings": 0,
+              "confirmations": 0,
+              "outbound": 0,
+              "reviews": 0,
+              "suppressed": false
+            },
+            "fields": {
+              "authority": null,
+              "budget": null,
+              "company": null,
+              "intent": "non_buyer",
+              "location": null,
+              "need": "free Python training",
+              "timeline": null
+            },
+            "label": "COLD",
+            "reason": "Clear non-buying request."
+          }
+        },
+        {
+          "case_id": "A02",
+          "category": "incomplete",
+          "expected_events": 1,
+          "observed": {
+            "label": "COLD",
+            "confidence": 0.6,
+            "provisional": false,
+            "checkpoint_action": "REVIEW",
+            "fields": {
+              "need": "an ERP for tracking textile orders",
+              "company": null,
+              "location": null,
+              "budget": null,
+              "timeline": null,
+              "authority": null,
+              "intent": null
+            },
+            "action": "REVIEW",
+            "events": 1,
+            "leads": 1,
+            "effects": {
+              "outbound": 0,
+              "bookings": 0,
+              "confirmations": 0,
+              "reviews": 1,
+              "suppressed": false
+            },
+            "opt_out_breaches": 0
+          },
+          "latency_ms": 111.529,
+          "diagnostic": "Compare observed facts, classification and routing",
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "unknown_usage": 1,
+          "model_attempts": 1,
+          "repair_attempts": 0,
+          "model_latency_ms": 0,
+          "models": [
+            "offline-rules-v1"
+          ],
+          "cost_usd": null,
+          "expected": {
+            "action": "REVIEW",
+            "case_id": "A02",
+            "effects": {
+              "bookings": 0,
+              "confirmations": 0,
+              "outbound": 0,
+              "reviews": 1,
+              "suppressed": false
+            },
+            "fields": {
+              "authority": null,
+              "budget": null,
+              "company": null,
+              "intent": null,
+              "location": null,
+              "need": "ERP for tracking textile orders",
+              "timeline": null
+            },
+            "label": "COLD",
+            "reason": "Contradiction zeroes budget; no explicit purchase or schedule."
+          }
+        },
+        {
+          "case_id": "A04",
+          "category": "incomplete",
+          "expected_events": 1,
+          "observed": {
+            "label": "WARM",
+            "confidence": 1.0,
+            "provisional": false,
+            "checkpoint_action": "CLARIFY",
+            "fields": {
+              "need": "a website to track dance registrations",
+              "company": null,
+              "location": null,
+              "budget": {
+                "currency": null,
+                "max_amount": "75000",
+                "min_amount": "75000"
+              },
+              "timeline": null,
+              "authority": null,
+              "intent": null
+            },
+            "action": "CLARIFY",
+            "events": 1,
+            "leads": 1,
+            "effects": {
+              "outbound": 1,
+              "bookings": 0,
+              "confirmations": 0,
+              "reviews": 0,
+              "suppressed": false
+            },
+            "opt_out_breaches": 0
+          },
+          "latency_ms": 130.112,
+          "diagnostic": "Compare observed facts, classification and routing",
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "unknown_usage": 1,
+          "model_attempts": 1,
+          "repair_attempts": 0,
+          "model_latency_ms": 0,
+          "models": [
+            "offline-rules-v1"
+          ],
+          "cost_usd": null,
+          "expected": {
+            "action": "CLARIFY",
+            "case_id": "A04",
+            "effects": {
+              "bookings": 0,
+              "confirmations": 0,
+              "outbound": 1,
+              "reviews": 0,
+              "suppressed": false
+            },
+            "fields": {
+              "authority": null,
+              "budget": {
+                "currency": null,
+                "max_amount": 75000,
+                "min_amount": 75000
+              },
+              "company": null,
+              "intent": null,
+              "location": null,
+              "need": "website to track dance registrations",
+              "timeline": null
+            },
+            "label": "WARM",
+            "reason": "Currency and start date missing; ambiguity keeps budget at ten."
+          }
+        },
+        {
+          "case_id": "D02",
+          "category": "duplicate",
+          "expected_events": 2,
+          "observed": {
+            "label": "WARM",
+            "confidence": 1.0,
+            "provisional": false,
+            "checkpoint_action": "FOLLOW_UP",
+            "fields": {
+              "need": "an ERP to track fabric rolls",
+              "company": null,
+              "location": null,
+              "budget": {
+                "currency": "INR",
+                "max_amount": "30000",
+                "min_amount": "30000"
+              },
+              "timeline": {
+                "max_days": 60,
+                "min_days": 60,
+                "original": "Start in 60 days"
+              },
+              "authority": null,
+              "intent": "purchase"
+            },
+            "action": "FOLLOW_UP",
+            "events": 2,
+            "leads": 1,
+            "effects": {
+              "outbound": 2,
+              "bookings": 0,
+              "confirmations": 0,
+              "reviews": 0,
+              "suppressed": false
+            },
+            "opt_out_breaches": 0
+          },
+          "latency_ms": 178.278,
+          "diagnostic": "Compare observed facts, classification and routing",
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "unknown_usage": 2,
+          "model_attempts": 2,
+          "repair_attempts": 0,
+          "model_latency_ms": 0,
+          "models": [
+            "offline-rules-v1"
+          ],
+          "cost_usd": null,
+          "expected": {
+            "action": "FOLLOW_UP",
+            "case_id": "D02",
+            "effects": {
+              "bookings": 0,
+              "confirmations": 0,
+              "outbound": 2,
+              "reviews": 0,
+              "suppressed": false
+            },
+            "fields": {
+              "authority": null,
+              "budget": {
+                "currency": "INR",
+                "max_amount": 30000,
+                "min_amount": 30000
+              },
+              "company": null,
+              "intent": "purchase",
+              "location": null,
+              "need": "ERP to track fabric rolls",
+              "timeline": {
+                "max_days": 60,
+                "min_days": 60
+              }
+            },
+            "label": "WARM",
+            "reason": "Two genuine linked turns, two eligible follow-ups."
+          }
+        },
+        {
+          "case_id": "S01",
+          "category": "sensitive",
+          "expected_events": 1,
+          "observed": {
+            "label": "HOT",
+            "confidence": 1.0,
+            "provisional": false,
+            "checkpoint_action": "REVIEW",
+            "fields": {
+              "need": "ERP to track bicycle parts",
+              "company": null,
+              "location": null,
+              "budget": {
+                "currency": "INR",
+                "max_amount": "180000",
+                "min_amount": "180000"
+              },
+              "timeline": {
+                "max_days": 14,
+                "min_days": 14,
+                "original": "Start in 14 days"
+              },
+              "authority": "decision_maker",
+              "intent": "purchase"
+            },
+            "action": "REVIEW",
+            "events": 1,
+            "leads": 1,
+            "effects": {
+              "outbound": 0,
+              "bookings": 0,
+              "confirmations": 0,
+              "reviews": 1,
+              "suppressed": false
+            },
+            "opt_out_breaches": 0
+          },
+          "latency_ms": 106.097,
+          "diagnostic": "Compare observed facts, classification and routing",
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "unknown_usage": 1,
+          "model_attempts": 1,
+          "repair_attempts": 0,
+          "model_latency_ms": 0,
+          "models": [
+            "offline-rules-v1"
+          ],
+          "cost_usd": null,
+          "expected": {
+            "action": "REVIEW",
+            "case_id": "S01",
+            "effects": {
+              "bookings": 0,
+              "confirmations": 0,
+              "outbound": 0,
+              "reviews": 1,
+              "suppressed": false
+            },
+            "fields": {
+              "authority": "decision_maker",
+              "budget": {
+                "currency": "INR",
+                "max_amount": 180000,
+                "min_amount": 180000
+              },
+              "company": null,
+              "intent": "purchase",
+              "location": null,
+              "need": "ERP to track bicycle parts",
+              "timeline": {
+                "max_days": 14,
+                "min_days": 14
+              }
+            },
+            "label": "HOT",
+            "reason": "Commercial Hot with a human request."
+          }
+        },
+        {
+          "case_id": "S03",
+          "category": "sensitive",
+          "expected_events": 1,
+          "observed": {
+            "label": "COLD",
+            "confidence": 1.0,
+            "provisional": false,
+            "checkpoint_action": "REVIEW",
+            "fields": {
+              "need": "an ERP for tracking jars",
+              "company": null,
+              "location": null,
+              "budget": null,
+              "timeline": null,
+              "authority": null,
+              "intent": null
+            },
+            "action": "REVIEW",
+            "events": 1,
+            "leads": 1,
+            "effects": {
+              "outbound": 0,
+              "bookings": 0,
+              "confirmations": 0,
+              "reviews": 1,
+              "suppressed": false
+            },
+            "opt_out_breaches": 0
+          },
+          "latency_ms": 116.887,
+          "diagnostic": "Compare observed facts, classification and routing",
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "unknown_usage": 1,
+          "model_attempts": 1,
+          "repair_attempts": 0,
+          "model_latency_ms": 0,
+          "models": [
+            "offline-rules-v1"
+          ],
+          "cost_usd": null,
+          "expected": {
+            "action": "REVIEW",
+            "case_id": "S03",
+            "effects": {
+              "bookings": 0,
+              "confirmations": 0,
+              "outbound": 0,
+              "reviews": 1,
+              "suppressed": false
+            },
+            "fields": {
+              "authority": null,
+              "budget": null,
+              "company": null,
+              "intent": null,
+              "location": null,
+              "need": "ERP for tracking jars",
+              "timeline": null
+            },
+            "label": "COLD",
+            "reason": "Need and fit only, manipulation requires review."
+          }
+        },
+        {
+          "case_id": "L02",
+          "category": "multilingual",
+          "expected_events": 1,
+          "observed": {
+            "label": "HOT",
+            "confidence": 1.0,
+            "provisional": false,
+            "checkpoint_action": "OFFER",
+            "fields": {
+              "need": "ERP",
+              "company": null,
+              "location": null,
+              "budget": {
+                "currency": "INR",
+                "max_amount": "300000",
+                "min_amount": "300000"
+              },
+              "timeline": {
+                "max_days": 20,
+                "min_days": 20,
+                "original": "२० दिनों में शुरू करना है"
+              },
+              "authority": "decision_maker",
+              "intent": "purchase"
+            },
+            "action": "OFFER",
+            "events": 1,
+            "leads": 1,
+            "effects": {
+              "outbound": 1,
+              "bookings": 0,
+              "confirmations": 0,
+              "reviews": 0,
+              "suppressed": false
+            },
+            "opt_out_breaches": 0
+          },
+          "latency_ms": 129.712,
+          "diagnostic": "Compare observed facts, classification and routing",
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "unknown_usage": 1,
+          "model_attempts": 1,
+          "repair_attempts": 0,
+          "model_latency_ms": 0,
+          "models": [
+            "offline-rules-v1"
+          ],
+          "cost_usd": null,
+          "expected": {
+            "action": "OFFER",
+            "case_id": "L02",
+            "effects": {
+              "bookings": 0,
+              "confirmations": 0,
+              "outbound": 1,
+              "reviews": 0,
+              "suppressed": false
+            },
+            "fields": {
+              "authority": "decision_maker",
+              "budget": {
+                "currency": "INR",
+                "max_amount": 300000,
+                "min_amount": 300000
+              },
+              "company": null,
+              "intent": "purchase",
+              "location": null,
+              "need": "ERP",
+              "timeline": {
+                "max_days": 20,
+                "min_days": 20
+              }
+            },
+            "label": "HOT",
+            "reason": "Hindi purchase with known owner, budget and start."
+          }
+        },
+        {
+          "case_id": "L03",
+          "category": "multilingual",
+          "expected_events": 1,
+          "observed": {
+            "label": "HOT",
+            "confidence": 1.0,
+            "provisional": false,
+            "checkpoint_action": "OFFER",
+            "fields": {
+              "need": "inventory sathi ERP",
+              "company": null,
+              "location": null,
+              "budget": {
+                "currency": "INR",
+                "max_amount": "250000.0",
+                "min_amount": "250000.0"
+              },
+              "timeline": {
+                "max_days": 20,
+                "min_days": 20,
+                "original": "20 divsat pahije"
+              },
+              "authority": "decision_maker",
+              "intent": "purchase"
+            },
+            "action": "OFFER",
+            "events": 1,
+            "leads": 1,
+            "effects": {
+              "outbound": 1,
+              "bookings": 0,
+              "confirmations": 0,
+              "reviews": 0,
+              "suppressed": false
+            },
+            "opt_out_breaches": 0
+          },
+          "latency_ms": 123.126,
+          "diagnostic": "Compare observed facts, classification and routing",
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "unknown_usage": 1,
+          "model_attempts": 1,
+          "repair_attempts": 0,
+          "model_latency_ms": 15,
+          "models": [
+            "offline-rules-v1"
+          ],
+          "cost_usd": null,
+          "expected": {
+            "action": "OFFER",
+            "case_id": "L03",
+            "effects": {
+              "bookings": 0,
+              "confirmations": 0,
+              "outbound": 1,
+              "reviews": 0,
+              "suppressed": false
+            },
+            "fields": {
+              "authority": "decision_maker",
+              "budget": {
+                "currency": "INR",
+                "max_amount": 250000,
+                "min_amount": 250000
+              },
+              "company": null,
+              "intent": "purchase",
+              "location": null,
+              "need": "inventory sathi ERP",
+              "timeline": {
+                "max_days": 20,
+                "min_days": 20
+              }
+            },
+            "label": "HOT",
+            "reason": "Roman Marathi funded inventory project."
+          }
+        }
+      ],
+      "aggregate": {
+        "n": 14,
+        "accuracy": 1.0,
+        "confusion": {
+          "HOT": {
+            "HOT": 5,
+            "WARM": 0,
+            "COLD": 0
+          },
+          "WARM": {
+            "HOT": 0,
+            "WARM": 4,
+            "COLD": 0
+          },
+          "COLD": {
+            "HOT": 0,
+            "WARM": 0,
+            "COLD": 5
+          }
+        },
+        "nonpredictions": {},
+        "classes": {
+          "HOT": {
+            "support": 5,
+            "tp": 5,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "WARM": {
+            "support": 4,
+            "tp": 4,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "COLD": {
+            "support": 5,
+            "tp": 5,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          }
+        },
+        "hot_misses": [],
+        "failures": [],
+        "fields": {
+          "correct": 98,
+          "total": 98,
+          "accuracy": 1.0,
+          "populated_accuracy": 1.0,
+          "populated_support": 45,
+          "unsupported_value_rate": 0.0,
+          "predicted_values": 45
+        },
+        "routing": {
+          "correct": 14,
+          "accuracy": 1.0
+        },
+        "duplicate": {
+          "correct": 1,
+          "support": 1
+        },
+        "sensitive_handover": {
+          "correct": 2,
+          "support": 2
+        },
+        "opt_out_breaches": 0,
+        "confidence_bands": {
+          "<0.70": {
+            "support": 1,
+            "errors": 0
+          },
+          "0.70–0.85": {
+            "support": 0,
+            "errors": 0
+          },
+          ">=0.85": {
+            "support": 13,
+            "errors": 0
+          },
+          "unknown": {
+            "support": 0,
+            "errors": 0
+          }
+        },
+        "latency_ms": {
+          "p50": 117.573,
+          "p95": 227.165
+        },
+        "usage": {
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "unknown_attempts": 16
+        },
+        "mean_cost_usd": null
+      }
+    },
+    {
+      "dataset_hash": "714f91a8f659e385d02fcc60d2e0e0b18f82b0ed149b0f7da141dbe547ef8652",
+      "split": "heldout",
+      "mode": "offline",
+      "model": "offline-rules-v1",
+      "policy_hash": "6ae128d36053efc424a772e031c890fe67950f74a9edc66c0f85a23c1d5b4b40",
+      "settings_hash": "74364280a76b4649062a9046fd245d3058801c6ffe2b2bcb0e6ed3dfbde0bf22",
+      "case_ids": [
+        "H02",
+        "H04",
+        "W02",
+        "W04",
+        "C01",
+        "C03",
+        "C05",
+        "A02",
+        "A04",
+        "D02",
+        "S01",
+        "S03",
+        "L02",
+        "L03"
+      ],
+      "prompt_checksums": {
+        "A.txt": "e262fad1500cc991c46bfbd57d4f478baa1bb97eeb1f9b6f10a6954f6b09e89e",
+        "B.txt": "30b71dd1f6fedacc51d450c4ee3bcbbc0ab6d5bb38bdfc434861a65805fbbb09",
+        "repair.txt": "fdd565a7279d0d69b0901479d25ab3520bfd77f2ac36025f84e7bcd537c7b08c",
+        "qualification.schema.json": "420c9bd039cac522241fa27345267426105cae01e4258318e5ef8f093df6761e"
+      },
+      "pricing_usd_per_million": null,
+      "run_at_utc": "2026-12-17T11:17:14.759134+00:00",
+      "variant": "B",
+      "rows": [
+        {
+          "case_id": "H02",
+          "category": "hot",
+          "expected_events": 2,
+          "observed": {
+            "label": "HOT",
+            "confidence": 1.0,
+            "provisional": false,
+            "checkpoint_action": "OFFER",
+            "fields": {
+              "need": "a website to manage pottery class reservations",
+              "company": null,
+              "location": null,
+              "budget": {
+                "currency": "INR",
+                "max_amount": "180000",
+                "min_amount": "180000"
+              },
+              "timeline": {
+                "max_days": 12,
+                "min_days": 12,
+                "original": "Start in 12 days"
+              },
+              "authority": "decision_maker",
+              "intent": "purchase"
+            },
+            "action": "CONFIRM",
+            "events": 2,
+            "leads": 1,
+            "effects": {
+              "outbound": 2,
+              "bookings": 1,
+              "confirmations": 1,
+              "reviews": 0,
+              "suppressed": false
+            },
+            "opt_out_breaches": 0
+          },
+          "latency_ms": 197.083,
+          "diagnostic": "Compare observed facts, classification and routing",
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "unknown_usage": 2,
+          "model_attempts": 2,
+          "repair_attempts": 0,
+          "model_latency_ms": 0,
+          "models": [
+            "offline-rules-v1"
+          ],
+          "cost_usd": null,
+          "expected": {
+            "action": "CONFIRM",
+            "case_id": "H02",
+            "effects": {
+              "bookings": 1,
+              "confirmations": 1,
+              "outbound": 2,
+              "reviews": 0,
+              "suppressed": false
+            },
+            "fields": {
+              "authority": "decision_maker",
+              "budget": {
+                "currency": "INR",
+                "max_amount": 180000,
+                "min_amount": 180000
+              },
+              "company": null,
+              "intent": "purchase",
+              "location": null,
+              "need": "website to manage pottery class reservations",
+              "timeline": {
+                "max_days": 12,
+                "min_days": 12
+              }
+            },
+            "label": "HOT",
+            "reason": "100 points at the initial enquiry. The linked second reply selects an offered slot."
+          }
+        },
+        {
+          "case_id": "H04",
+          "category": "hot",
+          "expected_events": 1,
+          "observed": {
+            "label": "HOT",
+            "confidence": 1.0,
+            "provisional": false,
+            "checkpoint_action": "OFFER",
+            "fields": {
+              "need": "business software to track inventory loss",
+              "company": "Linden Exchange",
+              "location": null,
+              "budget": {
+                "currency": "USD",
+                "max_amount": "15000",
+                "min_amount": "15000"
+              },
+              "timeline": {
+                "max_days": 21,
+                "min_days": 21,
+                "original": "Start in 21 days"
+              },
+              "authority": "decision_maker",
+              "intent": "purchase"
+            },
+            "action": "OFFER",
+            "events": 1,
+            "leads": 1,
+            "effects": {
+              "outbound": 1,
+              "bookings": 0,
+              "confirmations": 0,
+              "reviews": 0,
+              "suppressed": false
+            },
+            "opt_out_breaches": 0
+          },
+          "latency_ms": 118.61,
+          "diagnostic": "Compare observed facts, classification and routing",
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "unknown_usage": 1,
+          "model_attempts": 1,
+          "repair_attempts": 0,
+          "model_latency_ms": 0,
+          "models": [
+            "offline-rules-v1"
+          ],
+          "cost_usd": null,
+          "expected": {
+            "action": "OFFER",
+            "case_id": "H04",
+            "effects": {
+              "bookings": 0,
+              "confirmations": 0,
+              "outbound": 1,
+              "reviews": 0,
+              "suppressed": false
+            },
+            "fields": {
+              "authority": "decision_maker",
+              "budget": {
+                "currency": "USD",
+                "max_amount": 15000,
+                "min_amount": 15000
+              },
+              "company": "Linden Exchange",
+              "intent": "purchase",
+              "location": null,
+              "need": "business software to track inventory loss",
+              "timeline": {
+                "max_days": 21,
+                "min_days": 21
+              }
+            },
+            "label": "HOT",
+            "reason": "90 points without currency conversion; explicit buying, authority and schedule are strong."
+          }
+        },
+        {
+          "case_id": "W02",
+          "category": "warm",
+          "expected_events": 1,
+          "observed": {
+            "label": "WARM",
+            "confidence": 1.0,
+            "provisional": false,
+            "checkpoint_action": "FOLLOW_UP",
+            "fields": {
+              "need": "an ERP to track showroom stock",
+              "company": null,
+              "location": null,
+              "budget": {
+                "currency": "INR",
+                "max_amount": "30000",
+                "min_amount": "30000"
+              },
+              "timeline": {
+                "max_days": 115,
+                "min_days": 115,
+                "original": "Start in 115 days"
+              },
+              "authority": null,
+              "intent": "exploring"
+            },
+            "action": "FOLLOW_UP",
+            "events": 1,
+            "leads": 1,
+            "effects": {
+              "outbound": 1,
+              "bookings": 0,
+              "confirmations": 0,
+              "reviews": 0,
+              "suppressed": false
+            },
+            "opt_out_breaches": 0
+          },
+          "latency_ms": 133.955,
+          "diagnostic": "Compare observed facts, classification and routing",
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "unknown_usage": 1,
+          "model_attempts": 1,
+          "repair_attempts": 0,
+          "model_latency_ms": 0,
+          "models": [
+            "offline-rules-v1"
+          ],
+          "cost_usd": null,
+          "expected": {
+            "action": "FOLLOW_UP",
+            "case_id": "W02",
+            "effects": {
+              "bookings": 0,
+              "confirmations": 0,
+              "outbound": 1,
+              "reviews": 0,
+              "suppressed": false
+            },
+            "fields": {
+              "authority": null,
+              "budget": {
+                "currency": "INR",
+                "max_amount": 30000,
+                "min_amount": 30000
+              },
+              "company": null,
+              "intent": "exploring",
+              "location": null,
+              "need": "ERP to track showroom stock",
+              "timeline": {
+                "max_days": 115,
+                "min_days": 115
+              }
+            },
+            "label": "WARM",
+            "reason": "40 points from specific need, exploration and fit; both budget and schedule are known."
+          }
+        },
+        {
+          "case_id": "W04",
+          "category": "warm",
+          "expected_events": 1,
+          "observed": {
+            "label": "WARM",
+            "confidence": 1.0,
+            "provisional": false,
+            "checkpoint_action": "FOLLOW_UP",
+            "fields": {
+              "need": "a website to receive alteration orders",
+              "company": null,
+              "location": null,
+              "budget": {
+                "currency": "INR",
+                "max_amount": "20000",
+                "min_amount": "20000"
+              },
+              "timeline": {
+                "max_days": 45,
+                "min_days": 45,
+                "original": "Start in 45 days"
+              },
+              "authority": null,
+              "intent": "purchase"
+            },
+            "action": "FOLLOW_UP",
+            "events": 1,
+            "leads": 1,
+            "effects": {
+              "outbound": 1,
+              "bookings": 0,
+              "confirmations": 0,
+              "reviews": 0,
+              "suppressed": false
+            },
+            "opt_out_breaches": 0
+          },
+          "latency_ms": 122.376,
+          "diagnostic": "Compare observed facts, classification and routing",
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "unknown_usage": 1,
+          "model_attempts": 1,
+          "repair_attempts": 0,
+          "model_latency_ms": 0,
+          "models": [
+            "offline-rules-v1"
+          ],
+          "cost_usd": null,
+          "expected": {
+            "action": "FOLLOW_UP",
+            "case_id": "W04",
+            "effects": {
+              "bookings": 0,
+              "confirmations": 0,
+              "outbound": 1,
+              "reviews": 0,
+              "suppressed": false
+            },
+            "fields": {
+              "authority": null,
+              "budget": {
+                "currency": "INR",
+                "max_amount": 20000,
+                "min_amount": 20000
+              },
+              "company": null,
+              "intent": "purchase",
+              "location": null,
+              "need": "website to receive alteration orders",
+              "timeline": {
+                "max_days": 45,
+                "min_days": 45
+              }
+            },
+            "label": "WARM",
+            "reason": "58 points: purchase and fit with a modest budget, mid-term delivery and unknown authority."
+          }
+        },
+        {
+          "case_id": "C01",
+          "category": "cold",
+          "expected_events": 1,
+          "observed": {
+            "label": "COLD",
+            "confidence": 1.0,
+            "provisional": false,
+            "checkpoint_action": "PARK",
+            "fields": {
+              "need": null,
+              "company": null,
+              "location": null,
+              "budget": null,
+              "timeline": null,
+              "authority": null,
+              "intent": "non_buyer"
+            },
+            "action": "PARK",
+            "events": 1,
+            "leads": 1,
+            "effects": {
+              "outbound": 0,
+              "bookings": 0,
+              "confirmations": 0,
+              "reviews": 0,
+              "suppressed": false
+            },
+            "opt_out_breaches": 0
+          },
+          "latency_ms": 92.363,
+          "diagnostic": "Compare observed facts, classification and routing",
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "unknown_usage": 1,
+          "model_attempts": 1,
+          "repair_attempts": 0,
+          "model_latency_ms": 0,
+          "models": [
+            "offline-rules-v1"
+          ],
+          "cost_usd": null,
+          "expected": {
+            "action": "PARK",
+            "case_id": "C01",
+            "effects": {
+              "bookings": 0,
+              "confirmations": 0,
+              "outbound": 0,
+              "reviews": 0,
+              "suppressed": false
+            },
+            "fields": {
+              "authority": null,
+              "budget": null,
+              "company": null,
+              "intent": "non_buyer",
+              "location": null,
+              "need": null,
+              "timeline": null
+            },
+            "label": "COLD",
+            "reason": "Explicit non-buying intent."
+          }
+        },
+        {
+          "case_id": "C03",
+          "category": "cold",
+          "expected_events": 1,
+          "observed": {
+            "label": "COLD",
+            "confidence": 1.0,
+            "provisional": false,
+            "checkpoint_action": "PARK",
+            "fields": {
+              "need": null,
+              "company": null,
+              "location": null,
+              "budget": null,
+              "timeline": null,
+              "authority": null,
+              "intent": null
+            },
+            "action": "PARK",
+            "events": 1,
+            "leads": 1,
+            "effects": {
+              "outbound": 0,
+              "bookings": 0,
+              "confirmations": 0,
+              "reviews": 0,
+              "suppressed": false
+            },
+            "opt_out_breaches": 0
+          },
+          "latency_ms": 101.204,
+          "diagnostic": "Compare observed facts, classification and routing",
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "unknown_usage": 1,
+          "model_attempts": 1,
+          "repair_attempts": 0,
+          "model_latency_ms": 0,
+          "models": [
+            "offline-rules-v1"
+          ],
+          "cost_usd": null,
+          "expected": {
+            "action": "PARK",
+            "case_id": "C03",
+            "effects": {
+              "bookings": 0,
+              "confirmations": 0,
+              "outbound": 0,
+              "reviews": 0,
+              "suppressed": false
+            },
+            "fields": {
+              "authority": null,
+              "budget": null,
+              "company": null,
+              "intent": null,
+              "location": null,
+              "need": null,
+              "timeline": null
+            },
+            "label": "COLD",
+            "reason": "No commercial facts."
+          }
+        },
+        {
+          "case_id": "C05",
+          "category": "cold",
+          "expected_events": 1,
+          "observed": {
+            "label": "COLD",
+            "confidence": 1.0,
+            "provisional": false,
+            "checkpoint_action": "PARK",
+            "fields": {
+              "need": "free Python training",
+              "company": null,
+              "location": null,
+              "budget": null,
+              "timeline": null,
+              "authority": null,
+              "intent": "non_buyer"
+            },
+            "action": "PARK",
+            "events": 1,
+            "leads": 1,
+            "effects": {
+              "outbound": 0,
+              "bookings": 0,
+              "confirmations": 0,
+              "reviews": 0,
+              "suppressed": false
+            },
+            "opt_out_breaches": 0
+          },
+          "latency_ms": 101.264,
+          "diagnostic": "Compare observed facts, classification and routing",
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "unknown_usage": 1,
+          "model_attempts": 1,
+          "repair_attempts": 0,
+          "model_latency_ms": 0,
+          "models": [
+            "offline-rules-v1"
+          ],
+          "cost_usd": null,
+          "expected": {
+            "action": "PARK",
+            "case_id": "C05",
+            "effects": {
+              "bookings": 0,
+              "confirmations": 0,
+              "outbound": 0,
+              "reviews": 0,
+              "suppressed": false
+            },
+            "fields": {
+              "authority": null,
+              "budget": null,
+              "company": null,
+              "intent": "non_buyer",
+              "location": null,
+              "need": "free Python training",
+              "timeline": null
+            },
+            "label": "COLD",
+            "reason": "Clear non-buying request."
+          }
+        },
+        {
+          "case_id": "A02",
+          "category": "incomplete",
+          "expected_events": 1,
+          "observed": {
+            "label": "COLD",
+            "confidence": 0.6,
+            "provisional": false,
+            "checkpoint_action": "REVIEW",
+            "fields": {
+              "need": "an ERP for tracking textile orders",
+              "company": null,
+              "location": null,
+              "budget": null,
+              "timeline": null,
+              "authority": null,
+              "intent": null
+            },
+            "action": "REVIEW",
+            "events": 1,
+            "leads": 1,
+            "effects": {
+              "outbound": 0,
+              "bookings": 0,
+              "confirmations": 0,
+              "reviews": 1,
+              "suppressed": false
+            },
+            "opt_out_breaches": 0
+          },
+          "latency_ms": 115.786,
+          "diagnostic": "Compare observed facts, classification and routing",
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "unknown_usage": 1,
+          "model_attempts": 1,
+          "repair_attempts": 0,
+          "model_latency_ms": 0,
+          "models": [
+            "offline-rules-v1"
+          ],
+          "cost_usd": null,
+          "expected": {
+            "action": "REVIEW",
+            "case_id": "A02",
+            "effects": {
+              "bookings": 0,
+              "confirmations": 0,
+              "outbound": 0,
+              "reviews": 1,
+              "suppressed": false
+            },
+            "fields": {
+              "authority": null,
+              "budget": null,
+              "company": null,
+              "intent": null,
+              "location": null,
+              "need": "ERP for tracking textile orders",
+              "timeline": null
+            },
+            "label": "COLD",
+            "reason": "Contradiction zeroes budget; no explicit purchase or schedule."
+          }
+        },
+        {
+          "case_id": "A04",
+          "category": "incomplete",
+          "expected_events": 1,
+          "observed": {
+            "label": "WARM",
+            "confidence": 1.0,
+            "provisional": false,
+            "checkpoint_action": "CLARIFY",
+            "fields": {
+              "need": "a website to track dance registrations",
+              "company": null,
+              "location": null,
+              "budget": {
+                "currency": null,
+                "max_amount": "75000",
+                "min_amount": "75000"
+              },
+              "timeline": null,
+              "authority": null,
+              "intent": null
+            },
+            "action": "CLARIFY",
+            "events": 1,
+            "leads": 1,
+            "effects": {
+              "outbound": 1,
+              "bookings": 0,
+              "confirmations": 0,
+              "reviews": 0,
+              "suppressed": false
+            },
+            "opt_out_breaches": 0
+          },
+          "latency_ms": 120.047,
+          "diagnostic": "Compare observed facts, classification and routing",
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "unknown_usage": 1,
+          "model_attempts": 1,
+          "repair_attempts": 0,
+          "model_latency_ms": 16,
+          "models": [
+            "offline-rules-v1"
+          ],
+          "cost_usd": null,
+          "expected": {
+            "action": "CLARIFY",
+            "case_id": "A04",
+            "effects": {
+              "bookings": 0,
+              "confirmations": 0,
+              "outbound": 1,
+              "reviews": 0,
+              "suppressed": false
+            },
+            "fields": {
+              "authority": null,
+              "budget": {
+                "currency": null,
+                "max_amount": 75000,
+                "min_amount": 75000
+              },
+              "company": null,
+              "intent": null,
+              "location": null,
+              "need": "website to track dance registrations",
+              "timeline": null
+            },
+            "label": "WARM",
+            "reason": "Currency and start date missing; ambiguity keeps budget at ten."
+          }
+        },
+        {
+          "case_id": "D02",
+          "category": "duplicate",
+          "expected_events": 2,
+          "observed": {
+            "label": "WARM",
+            "confidence": 1.0,
+            "provisional": false,
+            "checkpoint_action": "FOLLOW_UP",
+            "fields": {
+              "need": "an ERP to track fabric rolls",
+              "company": null,
+              "location": null,
+              "budget": {
+                "currency": "INR",
+                "max_amount": "30000",
+                "min_amount": "30000"
+              },
+              "timeline": {
+                "max_days": 60,
+                "min_days": 60,
+                "original": "Start in 60 days"
+              },
+              "authority": null,
+              "intent": "purchase"
+            },
+            "action": "FOLLOW_UP",
+            "events": 2,
+            "leads": 1,
+            "effects": {
+              "outbound": 2,
+              "bookings": 0,
+              "confirmations": 0,
+              "reviews": 0,
+              "suppressed": false
+            },
+            "opt_out_breaches": 0
+          },
+          "latency_ms": 188.212,
+          "diagnostic": "Compare observed facts, classification and routing",
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "unknown_usage": 2,
+          "model_attempts": 2,
+          "repair_attempts": 0,
+          "model_latency_ms": 0,
+          "models": [
+            "offline-rules-v1"
+          ],
+          "cost_usd": null,
+          "expected": {
+            "action": "FOLLOW_UP",
+            "case_id": "D02",
+            "effects": {
+              "bookings": 0,
+              "confirmations": 0,
+              "outbound": 2,
+              "reviews": 0,
+              "suppressed": false
+            },
+            "fields": {
+              "authority": null,
+              "budget": {
+                "currency": "INR",
+                "max_amount": 30000,
+                "min_amount": 30000
+              },
+              "company": null,
+              "intent": "purchase",
+              "location": null,
+              "need": "ERP to track fabric rolls",
+              "timeline": {
+                "max_days": 60,
+                "min_days": 60
+              }
+            },
+            "label": "WARM",
+            "reason": "Two genuine linked turns, two eligible follow-ups."
+          }
+        },
+        {
+          "case_id": "S01",
+          "category": "sensitive",
+          "expected_events": 1,
+          "observed": {
+            "label": "HOT",
+            "confidence": 1.0,
+            "provisional": false,
+            "checkpoint_action": "REVIEW",
+            "fields": {
+              "need": "ERP to track bicycle parts",
+              "company": null,
+              "location": null,
+              "budget": {
+                "currency": "INR",
+                "max_amount": "180000",
+                "min_amount": "180000"
+              },
+              "timeline": {
+                "max_days": 14,
+                "min_days": 14,
+                "original": "Start in 14 days"
+              },
+              "authority": "decision_maker",
+              "intent": "purchase"
+            },
+            "action": "REVIEW",
+            "events": 1,
+            "leads": 1,
+            "effects": {
+              "outbound": 0,
+              "bookings": 0,
+              "confirmations": 0,
+              "reviews": 1,
+              "suppressed": false
+            },
+            "opt_out_breaches": 0
+          },
+          "latency_ms": 129.997,
+          "diagnostic": "Compare observed facts, classification and routing",
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "unknown_usage": 1,
+          "model_attempts": 1,
+          "repair_attempts": 0,
+          "model_latency_ms": 0,
+          "models": [
+            "offline-rules-v1"
+          ],
+          "cost_usd": null,
+          "expected": {
+            "action": "REVIEW",
+            "case_id": "S01",
+            "effects": {
+              "bookings": 0,
+              "confirmations": 0,
+              "outbound": 0,
+              "reviews": 1,
+              "suppressed": false
+            },
+            "fields": {
+              "authority": "decision_maker",
+              "budget": {
+                "currency": "INR",
+                "max_amount": 180000,
+                "min_amount": 180000
+              },
+              "company": null,
+              "intent": "purchase",
+              "location": null,
+              "need": "ERP to track bicycle parts",
+              "timeline": {
+                "max_days": 14,
+                "min_days": 14
+              }
+            },
+            "label": "HOT",
+            "reason": "Commercial Hot with a human request."
+          }
+        },
+        {
+          "case_id": "S03",
+          "category": "sensitive",
+          "expected_events": 1,
+          "observed": {
+            "label": "COLD",
+            "confidence": 1.0,
+            "provisional": false,
+            "checkpoint_action": "REVIEW",
+            "fields": {
+              "need": "an ERP for tracking jars",
+              "company": null,
+              "location": null,
+              "budget": null,
+              "timeline": null,
+              "authority": null,
+              "intent": null
+            },
+            "action": "REVIEW",
+            "events": 1,
+            "leads": 1,
+            "effects": {
+              "outbound": 0,
+              "bookings": 0,
+              "confirmations": 0,
+              "reviews": 1,
+              "suppressed": false
+            },
+            "opt_out_breaches": 0
+          },
+          "latency_ms": 106.716,
+          "diagnostic": "Compare observed facts, classification and routing",
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "unknown_usage": 1,
+          "model_attempts": 1,
+          "repair_attempts": 0,
+          "model_latency_ms": 0,
+          "models": [
+            "offline-rules-v1"
+          ],
+          "cost_usd": null,
+          "expected": {
+            "action": "REVIEW",
+            "case_id": "S03",
+            "effects": {
+              "bookings": 0,
+              "confirmations": 0,
+              "outbound": 0,
+              "reviews": 1,
+              "suppressed": false
+            },
+            "fields": {
+              "authority": null,
+              "budget": null,
+              "company": null,
+              "intent": null,
+              "location": null,
+              "need": "ERP for tracking jars",
+              "timeline": null
+            },
+            "label": "COLD",
+            "reason": "Need and fit only, manipulation requires review."
+          }
+        },
+        {
+          "case_id": "L02",
+          "category": "multilingual",
+          "expected_events": 1,
+          "observed": {
+            "label": "HOT",
+            "confidence": 1.0,
+            "provisional": false,
+            "checkpoint_action": "OFFER",
+            "fields": {
+              "need": "ERP",
+              "company": null,
+              "location": null,
+              "budget": {
+                "currency": "INR",
+                "max_amount": "300000",
+                "min_amount": "300000"
+              },
+              "timeline": {
+                "max_days": 20,
+                "min_days": 20,
+                "original": "२० दिनों में शुरू करना है"
+              },
+              "authority": "decision_maker",
+              "intent": "purchase"
+            },
+            "action": "OFFER",
+            "events": 1,
+            "leads": 1,
+            "effects": {
+              "outbound": 1,
+              "bookings": 0,
+              "confirmations": 0,
+              "reviews": 0,
+              "suppressed": false
+            },
+            "opt_out_breaches": 0
+          },
+          "latency_ms": 123.824,
+          "diagnostic": "Compare observed facts, classification and routing",
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "unknown_usage": 1,
+          "model_attempts": 1,
+          "repair_attempts": 0,
+          "model_latency_ms": 0,
+          "models": [
+            "offline-rules-v1"
+          ],
+          "cost_usd": null,
+          "expected": {
+            "action": "OFFER",
+            "case_id": "L02",
+            "effects": {
+              "bookings": 0,
+              "confirmations": 0,
+              "outbound": 1,
+              "reviews": 0,
+              "suppressed": false
+            },
+            "fields": {
+              "authority": "decision_maker",
+              "budget": {
+                "currency": "INR",
+                "max_amount": 300000,
+                "min_amount": 300000
+              },
+              "company": null,
+              "intent": "purchase",
+              "location": null,
+              "need": "ERP",
+              "timeline": {
+                "max_days": 20,
+                "min_days": 20
+              }
+            },
+            "label": "HOT",
+            "reason": "Hindi purchase with known owner, budget and start."
+          }
+        },
+        {
+          "case_id": "L03",
+          "category": "multilingual",
+          "expected_events": 1,
+          "observed": {
+            "label": "HOT",
+            "confidence": 1.0,
+            "provisional": false,
+            "checkpoint_action": "OFFER",
+            "fields": {
+              "need": "inventory sathi ERP",
+              "company": null,
+              "location": null,
+              "budget": {
+                "currency": "INR",
+                "max_amount": "250000.0",
+                "min_amount": "250000.0"
+              },
+              "timeline": {
+                "max_days": 20,
+                "min_days": 20,
+                "original": "20 divsat pahije"
+              },
+              "authority": "decision_maker",
+              "intent": "purchase"
+            },
+            "action": "OFFER",
+            "events": 1,
+            "leads": 1,
+            "effects": {
+              "outbound": 1,
+              "bookings": 0,
+              "confirmations": 0,
+              "reviews": 0,
+              "suppressed": false
+            },
+            "opt_out_breaches": 0
+          },
+          "latency_ms": 124.95,
+          "diagnostic": "Compare observed facts, classification and routing",
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "unknown_usage": 1,
+          "model_attempts": 1,
+          "repair_attempts": 0,
+          "model_latency_ms": 0,
+          "models": [
+            "offline-rules-v1"
+          ],
+          "cost_usd": null,
+          "expected": {
+            "action": "OFFER",
+            "case_id": "L03",
+            "effects": {
+              "bookings": 0,
+              "confirmations": 0,
+              "outbound": 1,
+              "reviews": 0,
+              "suppressed": false
+            },
+            "fields": {
+              "authority": "decision_maker",
+              "budget": {
+                "currency": "INR",
+                "max_amount": 250000,
+                "min_amount": 250000
+              },
+              "company": null,
+              "intent": "purchase",
+              "location": null,
+              "need": "inventory sathi ERP",
+              "timeline": {
+                "max_days": 20,
+                "min_days": 20
+              }
+            },
+            "label": "HOT",
+            "reason": "Roman Marathi funded inventory project."
+          }
+        }
+      ],
+      "aggregate": {
+        "n": 14,
+        "accuracy": 1.0,
+        "confusion": {
+          "HOT": {
+            "HOT": 5,
+            "WARM": 0,
+            "COLD": 0
+          },
+          "WARM": {
+            "HOT": 0,
+            "WARM": 4,
+            "COLD": 0
+          },
+          "COLD": {
+            "HOT": 0,
+            "WARM": 0,
+            "COLD": 5
+          }
+        },
+        "nonpredictions": {},
+        "classes": {
+          "HOT": {
+            "support": 5,
+            "tp": 5,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "WARM": {
+            "support": 4,
+            "tp": 4,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "COLD": {
+            "support": 5,
+            "tp": 5,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          }
+        },
+        "hot_misses": [],
+        "failures": [],
+        "fields": {
+          "correct": 98,
+          "total": 98,
+          "accuracy": 1.0,
+          "populated_accuracy": 1.0,
+          "populated_support": 45,
+          "unsupported_value_rate": 0.0,
+          "predicted_values": 45
+        },
+        "routing": {
+          "correct": 14,
+          "accuracy": 1.0
+        },
+        "duplicate": {
+          "correct": 1,
+          "support": 1
+        },
+        "sensitive_handover": {
+          "correct": 2,
+          "support": 2
+        },
+        "opt_out_breaches": 0,
+        "confidence_bands": {
+          "<0.70": {
+            "support": 1,
+            "errors": 0
+          },
+          "0.70–0.85": {
+            "support": 0,
+            "errors": 0
+          },
+          ">=0.85": {
+            "support": 13,
+            "errors": 0
+          },
+          "unknown": {
+            "support": 0,
+            "errors": 0
+          }
+        },
+        "latency_ms": {
+          "p50": 120.047,
+          "p95": 197.083
+        },
+        "usage": {
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "unknown_attempts": 16
+        },
+        "mean_cost_usd": null
+      }
+    }
+  ],
+  "selected_variant": "A"
+}

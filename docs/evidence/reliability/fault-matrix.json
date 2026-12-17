@@ -1,0 +1,118 @@
+[
+  {
+    "fault": "model outage",
+    "expected": {
+      "outbound": 0,
+      "reviews": 1,
+      "errors": 1
+    },
+    "observed": {
+      "leads": 1,
+      "events": 1,
+      "outbound": 0,
+      "questions": 0,
+      "bookings": 0,
+      "confirmations": 0,
+      "reviews": 1,
+      "errors": 1,
+      "suppressed": false,
+      "label": "HOT",
+      "action": "REVIEW"
+    },
+    "pending": 0,
+    "attempts": {
+      "calendar_attempts": 0,
+      "message_attempts": 0
+    },
+    "recovery": "review after bounded attempts"
+  },
+  {
+    "fault": "calendar failure",
+    "expected": {
+      "outbound": 1,
+      "bookings": 0,
+      "confirmations": 0,
+      "reviews": 1
+    },
+    "observed": {
+      "leads": 1,
+      "events": 2,
+      "outbound": 1,
+      "questions": 0,
+      "bookings": 0,
+      "confirmations": 0,
+      "reviews": 1,
+      "errors": 1,
+      "suppressed": false,
+      "label": "HOT",
+      "action": "REVIEW"
+    },
+    "pending": 0,
+    "attempts": {
+      "calendar_attempts": 1,
+      "message_attempts": 1
+    },
+    "recovery": "review after definite rejection"
+  },
+  {
+    "fault": "queued opt-out",
+    "expected": {
+      "outbound": 0,
+      "suppressed": true
+    },
+    "observed": {
+      "leads": 1,
+      "events": 2,
+      "outbound": 0,
+      "questions": 0,
+      "bookings": 0,
+      "confirmations": 0,
+      "reviews": 0,
+      "errors": 0,
+      "suppressed": true,
+      "label": "HOT",
+      "action": "SUPPRESS"
+    },
+    "pending": 0,
+    "attempts": {
+      "calendar_attempts": 0,
+      "message_attempts": 0
+    },
+    "recovery": "cancel queued action"
+  },
+  {
+    "fault": "database acknowledgement",
+    "expected": "one confirmed send; expired lease reconciled",
+    "observed": "one confirmed send; expired lease reconciled",
+    "verification": ".                                                                        [100%]\n1 passed, 177 deselected in 3.70s",
+    "recovery": "assertions in test_database_ack_failure_reconciles_provider_acceptance"
+  },
+  {
+    "fault": "worker restart",
+    "expected": "one receipt and one effect attempt",
+    "observed": "one receipt and one effect attempt",
+    "verification": ".                                                                        [100%]\n1 passed, 177 deselected in 3.56s",
+    "recovery": "assertions in test_restart_after_claim_and_two_workers_only_send_once"
+  },
+  {
+    "fault": "message rate limit",
+    "expected": "three rejections, zero effects before explicit replay, one after recovery",
+    "observed": "three rejections, zero effects before explicit replay, one after recovery",
+    "verification": ".                                                                        [100%]\n1 passed, 177 deselected in 4.72s",
+    "recovery": "assertions in test_backoff_exhaustion_and_safe_operator_replay"
+  },
+  {
+    "fault": "trace exporter",
+    "expected": "successful processing despite sink error",
+    "observed": "successful processing despite sink error",
+    "verification": ".                                                                        [100%]\n1 passed, 177 deselected in 4.83s",
+    "recovery": "assertions in test_trace_allowlist_and_failure_nonblocking"
+  },
+  {
+    "fault": "reviewer concurrency",
+    "expected": "one claim winner; unauthorized access denied",
+    "observed": "one claim winner; unauthorized access denied",
+    "verification": ".                                                                        [100%]\n1 passed, 177 deselected in 3.78s",
+    "recovery": "assertions in test_reviewer_scope_takeover_and_redacted_audit"
+  }
+]

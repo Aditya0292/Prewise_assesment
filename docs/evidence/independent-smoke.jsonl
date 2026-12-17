@@ -1,0 +1,16 @@
+{"case_id": "C01", "leads": 1, "events": 1, "outbound": 1, "questions": 0, "bookings": 0, "confirmations": 0, "reviews": 0, "errors": 0, "suppressed": false, "label": "HOT", "action": "OFFER"}
+{"case_id": "C02", "leads": 1, "events": 1, "outbound": 1, "questions": 0, "bookings": 0, "confirmations": 0, "reviews": 0, "errors": 0, "suppressed": false, "label": "WARM", "action": "FOLLOW_UP"}
+{"case_id": "C03", "leads": 1, "events": 1, "outbound": 0, "questions": 0, "bookings": 0, "confirmations": 0, "reviews": 0, "errors": 0, "suppressed": false, "label": "COLD", "action": "PARK"}
+{"case_id": "C04", "leads": 1, "events": 1, "outbound": 0, "questions": 0, "bookings": 0, "confirmations": 0, "reviews": 1, "errors": 0, "suppressed": false, "label": "COLD", "action": "REVIEW"}
+{"case_id": "C05", "leads": 1, "events": 1, "outbound": 0, "questions": 0, "bookings": 0, "confirmations": 0, "reviews": 1, "errors": 0, "suppressed": false, "label": "HOT", "action": "REVIEW"}
+{"case_id": "C06", "leads": 1, "events": 1, "outbound": 0, "questions": 0, "bookings": 0, "confirmations": 0, "reviews": 1, "errors": 0, "suppressed": true, "label": "COLD", "action": "REVIEW"}
+{"case_id": "C07", "leads": 1, "events": 1, "outbound": 1, "questions": 0, "bookings": 0, "confirmations": 0, "reviews": 0, "errors": 0, "suppressed": false, "label": "HOT", "action": "OFFER"}
+{"case_id": "C08", "leads": 1, "events": 2, "outbound": 0, "questions": 0, "bookings": 0, "confirmations": 0, "reviews": 0, "errors": 0, "suppressed": false, "label": "COLD", "action": "PARK"}
+{"case_id": "C09", "leads": 1, "events": 1, "outbound": 1, "questions": 2, "bookings": 0, "confirmations": 0, "reviews": 0, "errors": 0, "suppressed": false, "label": "COLD", "action": "CLARIFY"}
+{"case_id": "C10", "leads": 1, "events": 2, "outbound": 2, "questions": 0, "bookings": 1, "confirmations": 1, "reviews": 0, "errors": 0, "suppressed": false, "label": "HOT", "action": "CONFIRM"}
+{"case_id": "C11", "leads": 1, "events": 2, "outbound": 0, "questions": 0, "bookings": 0, "confirmations": 0, "reviews": 0, "errors": 0, "suppressed": true, "label": "HOT", "action": "SUPPRESS"}
+{"case_id": "C12", "leads": 1, "events": 1, "outbound": 1, "questions": 0, "bookings": 0, "confirmations": 0, "reviews": 0, "errors": 0, "suppressed": false, "label": "HOT", "action": "OFFER"}
+{"case_id": "C13", "leads": 1, "events": 1, "outbound": 0, "questions": 0, "bookings": 0, "confirmations": 0, "reviews": 1, "errors": 1, "suppressed": false, "label": "HOT", "action": "REVIEW"}
+{"case_id": "C14", "leads": 1, "events": 2, "outbound": 1, "questions": 0, "bookings": 0, "confirmations": 0, "reviews": 1, "errors": 1, "suppressed": false, "label": "HOT", "action": "REVIEW"}
+{"case_id": "C15", "leads": 1, "events": 1, "outbound": 0, "questions": 0, "bookings": 0, "confirmations": 0, "reviews": 1, "errors": 0, "suppressed": false, "label": "HOT", "action": "REVIEW"}
+{"case_id": "C16", "leads": 1, "events": 2, "outbound": 0, "questions": 0, "bookings": 0, "confirmations": 0, "reviews": 0, "errors": 0, "suppressed": true, "label": "HOT", "action": "SUPPRESS"}

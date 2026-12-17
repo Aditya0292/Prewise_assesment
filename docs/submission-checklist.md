@@ -1,0 +1,33 @@
+# Submission checklist
+
+| Required item | Status | Material |
+|---|---|---|
+| 1. Public repository and meaningful commit history | Local commits ready; public repository URL pending | [README](../README.md), [build log](build-log.md) |
+| 2. Workflow diagram with handover and failures | Ready | [Architecture](architecture.md) |
+| 3. Versioned prompts, schema and design notes | Ready | [A](../prompts/v1/A.txt), [B](../prompts/v1/B.txt), [repair](../prompts/v1/repair.txt), [schema](../prompts/v1/qualification.schema.json), [qualification](qualification.md) |
+| 4. Scoring rubric | Ready | [Scoring](scoring-rubric.md) |
+| 5. Evaluation report | Offline evidence ready, real comparison pending | [Evaluation](evaluation.md), [held-out JSON](evidence/evaluation/corrected-heldout/report.json), [held-out Markdown](evidence/evaluation/corrected-heldout/report.md), [data](../benchmark/README.md) |
+| 6. Mini PRD | Ready | [PRD](mini-prd.md) |
+| 7. Recorded demo | Script ready, recording and accessible video URL pending | [4:40 script](demo.md), [synthetic inputs](../examples/demo.jsonl) |
+| 8. Reflection | Ready | [Reflection](reflection.md) |
+
+Public repository URL: pending. Accessible video URL: pending. Local Git history is initialized on branch `main`. Publication, recording and submission require the candidate's action or explicit authorization.
+
+## Evidence by rubric requirement
+
+| ID | Evidence or gap |
+|---|---|
+| R01 | [Architecture](architecture.md), [independent scenario observations](evidence/independent-smoke.jsonl), [demo paths](demo.md) |
+| R02 | [Qualification](qualification.md), [routing](routing.md), [scoring](scoring-rubric.md) |
+| R03 | [Evaluation](evaluation.md), frozen offline A/B JSON and Markdown, real A/B model execution pending |
+| R04 | [Delivery](delivery.md), [reliability](reliability.md), [fault matrix](evidence/reliability/fault-matrix.json) |
+| R05 | [Security](security.md), [fault matrix](evidence/reliability/fault-matrix.json) |
+| R06 | [PRD](mini-prd.md), [decisions](decisions.md) |
+| R07 | Local reproducibility, [walkthrough and AI disclosure](walkthrough.md), publication history and video pending |
+| B01 | Live messaging sandbox receipt pending |
+| B02 | [Local redacted traces](evidence/phase08-trace.jsonl), hosted trace evidence pending |
+| B03 | [Qualification](qualification.md), [multilingual tests](../tests/test_p04_qualification.py), [evaluation](evaluation.md) |
+| B04 | [Dashboard screenshot](evidence/phase08-dashboard.png), [reviewer workflow](bonus.md) |
+| B05 | [Feedback workflow](bonus.md), [tests](../tests/test_p08_bonus.py) |
+
+The archive includes synthetic evidence and source needed for local verification. The private assessment kit is excluded. Run the documented verification command on a disposable test database, review the pending items, and confirm accessibility of the public links before sending them to the evaluator. The actual receipt time and deadline have not been established in this workspace.
