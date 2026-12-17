@@ -403,6 +403,47 @@ def test_benchmark_auth_failure_never_falls_back_to_offline():
     assert "private-provider-error-canary" not in json.dumps(output.safe_trace())
 
 
+def test_mistral_adapter_request_and_usage_with_mock_transport():
+    context = scoped_context((Turn("t1", "Budget ₹2 lakh."),), REFERENCE)
+
+    def vendor(request):
+        assert request.url.host == "api.mistral.ai"
+        assert request.headers["Authorization"] == "Bearer synthetic-key"
+        payload = json.loads(request.content)
+        assert payload["model"] == "mistral-small-latest"
+        assert payload["response_format"] == {"type": "json_object"}
+        assert payload["max_tokens"] == 1800 and payload["temperature"] == 0
+        assert "store" not in payload and "max_completion_tokens" not in payload
+        return httpx.Response(
+            200,
+            json={
+                "model": "mistral-small-latest",
+                "choices": [
+                    {
+                        "finish_reason": "stop",
+                        "message": {
+                            "content": offline_proposal(context).model_dump_json(),
+                        },
+                    }
+                ],
+                "usage": {"prompt_tokens": 50, "completion_tokens": 15},
+            },
+        )
+
+    settings = BenchmarkSettings(
+        _env_file=None,
+        provider="mistral",
+        api_key="synthetic-key",
+        model="mistral-small-latest",
+    )
+    output = Qualifier(
+        OpenAIModel(settings, transport=httpx.MockTransport(vendor))
+    ).qualify(context)
+    assert output.mode == "benchmark" and output.status == "VALIDATED"
+    assert output.attempts[0].model == "mistral-small-latest"
+    assert output.attempts[0].usage == TokenUsage(50, 15)
+
+
 def test_generated_schema_and_prompt_checksums():
     assert (PACK / "qualification.schema.json").read_text(
         encoding="utf-8"

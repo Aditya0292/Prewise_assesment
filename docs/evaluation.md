@@ -13,14 +13,14 @@ The development run freezes a selection under the output parent directory. Held-
 
 Each report contains one score checkpoint per lead, final routing and observed effect counts, classification metrics, field accuracy including nulls, populated-field accuracy, a normalized unsupported-value rate (wrong non-null predictions divided by all predicted non-null values), replay and safety metrics, workflow and provider timing, and usage. Nonpredictions are included as misses in the support denominators. Offline runs report unknown billed cost because they use a shared deterministic extractor. Provider time in benchmark mode measures actual adapter calls, including retries and repairs. Reported cost requires configured USD rates and usage for every attempt.
 
-For the authorized real comparison, configure `LEADPILOT_LLM_API_KEY` and `LEADPILOT_LLM_MODEL` locally, with optional input and output USD rates per million tokens. Run:
+For the authorized real comparison, configure `LEADPILOT_LLM_API_KEY` and `LEADPILOT_LLM_MODEL` locally (and optionally `LEADPILOT_LLM_PROVIDER=mistral` instead of default `openai`), with optional input and output USD rates per million tokens. Run:
 
 ```text
 uv run --locked python -m app.evaluate --mode benchmark --variants A B --split dev --out artifacts/benchmark-dev
 uv run --locked python -m app.evaluate --mode benchmark --variants A B --split heldout --out artifacts/heldout
 ```
 
-The real comparison uses OpenAI extraction only within the isolated evaluator. Message delivery and calendar remain simulated. If credentials are missing the command fails explicitly. No actual model inference, billed cost, or real prompt-quality differences were measured in the offline run.
+The real comparison uses the configured Chat Completions extraction provider (`openai` or `mistral`) only within the isolated evaluator. Message delivery and calendar remain simulated. If credentials or billing budget are missing, the command fails explicitly. No actual model inference, billed cost, or real prompt-quality differences were measured in the offline run.
 
 ## Observed results and corrective rerun
 

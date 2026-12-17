@@ -19,10 +19,10 @@ uv run --locked python -m app.qualify run-one
 
 `smoke` uses a fixed synthetic enquiry. `run-one` processes one pending intake event against the configured local database. Both commands print metadata such as the prompt version, attempt outcomes and names of validated fields. See the [redacted offline exchange and injected failure trace](evidence/phase04-qualification.json). The offline results measure workflow behavior. They do not measure model accuracy, live inference latency or real usage.
 
-For a real synthetic smoke run, configure `LEADPILOT_LLM_API_KEY` and `LEADPILOT_LLM_MODEL` locally, then select benchmark mode explicitly.
+For a real synthetic smoke run, configure `LEADPILOT_LLM_API_KEY` and `LEADPILOT_LLM_MODEL` locally (and optionally `LEADPILOT_LLM_PROVIDER=mistral` for Mistral Chat Completions; defaults to `openai`), then select benchmark mode explicitly.
 
 ```text
 uv run --locked python -m app.qualify smoke --mode benchmark --variant B
 ```
 
-The adapter uses the OpenAI Chat Completions JSON mode. Choose a model that supports it. It validates the generated JSON locally and exits with a configuration or provider error if the benchmark cannot run. It does not substitute offline results. Optional input and output USD-per-million rates support estimates when every call reports usage. [OpenAI Chat Completions API reference](https://developers.openai.com/api/reference/resources/chat/subresources/completions/methods/create) · [OpenAI JSON mode guide](https://developers.openai.com/api/docs/guides/structured-outputs#json-mode)
+The adapter uses Chat Completions JSON mode (`https://api.openai.com/v1/chat/completions` for `openai` or `https://api.mistral.ai/v1/chat/completions` for `mistral`). Choose a model that supports it. It validates the generated JSON locally and exits with a configuration or provider error if the benchmark cannot run. It does not substitute offline results. Optional input and output USD-per-million rates support estimates when every call reports usage. [OpenAI Chat Completions API reference](https://developers.openai.com/api/reference/resources/chat/subresources/completions/methods/create) · [OpenAI JSON mode guide](https://developers.openai.com/api/docs/guides/structured-outputs#json-mode)
