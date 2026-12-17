@@ -1,0 +1,33 @@
+services:
+  db:
+    image: postgres:17
+    environment:
+      POSTGRES_DB: leadpilot
+      POSTGRES_USER: leadpilot
+      POSTGRES_PASSWORD: local-dev-only
+    ports:
+      - "127.0.0.1:55432:5432"
+    volumes:
+      - development:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U leadpilot -d leadpilot"]
+      interval: 2s
+      timeout: 3s
+      retries: 15
+  test-db:
+    image: postgres:17
+    environment:
+      POSTGRES_DB: leadpilot_test
+      POSTGRES_USER: leadpilot_test
+      POSTGRES_PASSWORD: local-test-only
+    ports:
+      - "127.0.0.1:55433:5432"
+    tmpfs:
+      - /var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U leadpilot_test -d leadpilot_test"]
+      interval: 2s
+      timeout: 3s
+      retries: 15
+volumes:
+  development:

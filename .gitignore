@@ -1,0 +1,14 @@
+.venv/
+.local/
+.env
+.env.*
+!.env.example
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+*.db
+*.sqlite*
+artifacts/
+/leadpilot-kit/
+/LeadPilot-Codex-Guide.md
+/LeadPilot-Codex-Kit.zip
