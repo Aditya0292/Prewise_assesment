@@ -2,7 +2,7 @@
 
 | Required item | Status | Material |
 |---|---|---|
-| 1. Public repository and meaningful commit history | Local commits ready; public repository URL pending | [README](../README.md), [build log](build-log.md) |
+| 1. Public repository and meaningful commit history | Ready ([GitHub](https://github.com/Aditya0292/Prewise_assesment)) | [README](../README.md), [build log](build-log.md) |
 | 2. Workflow diagram with handover and failures | Ready | [Architecture](architecture.md) |
 | 3. Versioned prompts, schema and design notes | Ready | [A](../prompts/v1/A.txt), [B](../prompts/v1/B.txt), [repair](../prompts/v1/repair.txt), [schema](../prompts/v1/qualification.schema.json), [qualification](qualification.md) |
 | 4. Scoring rubric | Ready | [Scoring](scoring-rubric.md) |
@@ -11,7 +11,7 @@
 | 7. Recorded demo | Script ready, recording and accessible video URL pending | [4:40 script](demo.md), [synthetic inputs](../examples/demo.jsonl) |
 | 8. Reflection | Ready | [Reflection](reflection.md) |
 
-Public repository URL: pending. Accessible video URL: pending. Local Git history is initialized on branch `main`. Publication, recording and submission require the candidate's action or explicit authorization.
+Public repository URL: https://github.com/Aditya0292/Prewise_assesment. Accessible video URL: pending. Video recording and final submission require the candidate's action or explicit authorization.
 
 ## Evidence by rubric requirement
 

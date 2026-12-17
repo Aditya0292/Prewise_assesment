@@ -78,7 +78,7 @@ Run `uv run --locked python -m app.converse run-one` to qualify and route a pend
 
 ## Submission materials
 
-1. [Repository handoff and checklist](docs/submission-checklist.md) and [build log](docs/build-log.md). Local Git history initialized; public repository link pending.
+1. [Repository handoff and checklist](docs/submission-checklist.md) and [build log](docs/build-log.md) ([GitHub repository](https://github.com/Aditya0292/Prewise_assesment)).
 2. [Workflow and failure paths](docs/architecture.md).
 3. [Prompt A](prompts/v1/A.txt), [prompt B](prompts/v1/B.txt), [repair](prompts/v1/repair.txt), [schema](prompts/v1/qualification.schema.json) and [design notes](docs/qualification.md).
 4. [Scoring rubric](docs/scoring-rubric.md).
