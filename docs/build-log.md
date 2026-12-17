@@ -338,26 +338,26 @@ Concurrent processing overlaps database and workflow operations but also raises 
 
 **Next phase** 10 Submission (`../leadpilot-kit/phases/10-submission.md`) packages the results, documents and demo. Live model comparison remains outstanding.
 
-## 2026-12-17 · Phase 10 · PASS (offline deliverables), PENDING (live model run, public repo, video)
+## 2026-12-17 · Phase 10 · PASS (offline deliverables & local Git), PENDING (live model run, public repo, video)
 
-Completed the Phase 10 submission package, fixed the `B01` evidence-path regression in `docs/acceptance.md`, verified all internal documentation links and secret-pattern scans, and passed the full cumulative PostgreSQL regression suite (`183 passed, 12 subtests passed`). Public repository publication, git commit history, demo video recording, and authorized live-model benchmarking remain pending candidate action.
+Completed the Phase 10 submission package, fixed the `B01` evidence-path regression in `docs/acceptance.md`, initialized the local Git repository on branch `main` with clean logical commits (excluding `.env`, `.local/`, `artifacts/`, `leadpilot-kit/`, and `/*.docx`), verified all internal documentation links and secret-pattern scans, and passed the full end-to-end verification (`app.verify` and `examples/demo.jsonl`). Public repository push/URL, demo video recording/URL, and authorized live-model benchmarking remain pending candidate action or credentials.
 
 | Changed paths | Evidence |
 |---|---|
-| `README.md`, `docs/submission-checklist.md`, `docs/acceptance.md` | Quickstart, environment docs, all 8 required submission items mapped, all 12 rubric IDs linked to evidence paths or explicit gaps |
+| `README.md`, `docs/submission-checklist.md`, `docs/acceptance.md`, `docs/reliability.md`, `.gitignore` | Quickstart, environment docs, all 8 required submission items mapped, all 12 rubric IDs linked to evidence paths or explicit gaps, and employer `.docx` brief excluded from tracking |
 | `docs/mini-prd.md`, `docs/scoring-rubric.md`, `docs/reflection.md`, `docs/walkthrough.md` | Users, denominator definitions, rubric v1 summary, limitations/latency/cost reflection, 30-minute walkthrough, 10 interview Q&As, 5 decisions and AI disclosure |
 | `docs/demo.md`, `examples/demo.jsonl`, `docs/evidence/demo-observed.jsonl` | 4:40 timed demo script and deterministic synthetic payloads covering Hot booking, Warm follow-up, Cold park, and adversarial/complaint replay |
 | `tests/test_p10_submission.py`, `docs/build-log.md` | End-to-end execution of the 4 demo paths against PostgreSQL, report/artifact consistency checks, and final Phase 10 receipt |
 
 | Check | Observed result |
 |---|---|
-| `python -m pytest -q tests/test_p00_contracts.py` | 4 passed, 12 subtests passed (after restoring backticked `docs/bonus.md` target for `B01` in `docs/acceptance.md`) |
-| `python -m pytest -q -ra --strict-markers` | 183 passed and 12 subtests passed, 0 failed, 0 skipped against local PostgreSQL 17.12 (`127.0.0.1:55435`) |
-| `python -m ruff check .` and `python -m ruff format --check .` | All checks passed; 98 files formatted |
-| `python leadpilot-kit/checks/verify.py artifacts/phase10-smoke.jsonl` and `test_verify.py` | 16 rows checked, 0 discrepancies; 4 checker self-tests passed |
-| Markdown link and secret-pattern scan | 0 broken local links across `README.md` and `docs/*.md`; 0 secret pattern hits |
+| `python -m app.verify --out artifacts/phase10-verification` | Completed successfully against local PostgreSQL 17.12 (`127.0.0.1:55435`): `ruff check .` & `ruff format --check .` passed (97 files), `183 passed, 12 subtests passed`, corrupted checker rejected (15 rows, 1 discrepancy), clean checker passed (16 rows, 0 discrepancies), offline dev evaluation (16/16 per variant), and 50-request serial/concurrent hardening batch (40 sends, 0 pending, 0 orphan decisions) |
+| `python -m app.scenarios --input examples/demo.jsonl --output artifacts/phase10-demo-observed.jsonl` | 4 cases, 1 calendar attempt, 3 message attempts; output matched `docs/evidence/demo-observed.jsonl` byte-for-byte |
+| `python leadpilot-kit/checks/test_verify.py` | 4 checker self-tests passed |
+| Markdown link and tracked-file secret scan | 0 broken local links across `README.md` and `docs/*.md`; 0 secret pattern hits |
+| Local Git history (`git status --short`, `git log --oneline`) | Initialized on `main` with clean logical commits; private kit, `.env`, `.local/`, `artifacts/`, and `/*.docx` excluded |
 
-The Phase 10 documentation separates reproducible offline evidence from pending external dependencies rather than claiming simulated results as live provider proof. Keeping `docs/acceptance.md` compliant with the Phase 00 regex check required retaining a concrete local doc reference (`docs/bonus.md`) alongside the pending live-sandbox status. The workspace still has no `.git` history, no public GitHub URL, no recorded video URL, and no configured `LEADPILOT_LLM_API_KEY` for `app.evaluate --mode benchmark`.
+The Phase 10 documentation separates reproducible offline evidence from pending external dependencies rather than claiming simulated results as live provider proof. Keeping `docs/acceptance.md` compliant with the Phase 00 regex check required retaining a concrete local doc reference (`docs/bonus.md`) alongside the pending live-sandbox status. Public GitHub push, GitHub Actions remote verification, recorded demo video URL, and `LEADPILOT_LLM_API_KEY` for `app.evaluate --mode benchmark` remain pending external credentials or authorization.
 
 **Interview question** — Why keep separate offline and benchmark evaluation entries instead of treating the 30/30 offline result as model validation?
 
@@ -365,4 +365,4 @@ The offline extractor uses shared deterministic rules across prompt variants A a
 
 **Suggested commit** `docs: finalize LeadPilot submission guide, demo script, and walkthrough`
 
-**Next step** Configure optional `LEADPILOT_LLM_API_KEY` / `LEADPILOT_LLM_MODEL` to run the authorized benchmark comparison if desired, initialize Git with meaningful commits and push to a public repository, record the 4:40 demo video, and add both public URLs to `docs/submission-checklist.md`.
+**Next step** Configure optional `LEADPILOT_LLM_API_KEY` / `LEADPILOT_LLM_MODEL` to run the authorized benchmark comparison if desired, add a GitHub remote and push `main` to a public repository, record the 4:40 demo video, and add both public URLs to `docs/submission-checklist.md`.
