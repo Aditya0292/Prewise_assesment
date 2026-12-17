@@ -444,6 +444,49 @@ def test_mistral_adapter_request_and_usage_with_mock_transport():
     assert output.attempts[0].usage == TokenUsage(50, 15)
 
 
+def test_openrouter_adapter_request_and_usage_with_mock_transport():
+    context = scoped_context((Turn("t1", "Budget ₹2 lakh."),), REFERENCE)
+
+    def vendor(request):
+        assert request.url.host == "openrouter.ai"
+        assert request.headers["Authorization"] == "Bearer synthetic-key"
+        payload = json.loads(request.content)
+        assert payload["model"] == "openai/gpt-4o-mini"
+        assert payload["response_format"] == {"type": "json_object"}
+        assert payload["max_tokens"] == 1800 and payload["temperature"] == 0
+        assert payload["reasoning"] == {"effort": "minimal"}
+        assert "store" not in payload
+        return httpx.Response(
+            200,
+            json={
+                "model": "openai/gpt-4o-mini",
+                "choices": [
+                    {
+                        "finish_reason": "stop",
+                        "message": {
+                            "content": offline_proposal(context).model_dump_json(),
+                        },
+                    }
+                ],
+                "usage": {"prompt_tokens": 60, "completion_tokens": 20},
+            },
+        )
+
+    settings = BenchmarkSettings(
+        _env_file=None,
+        provider="openrouter",
+        api_key="synthetic-key",
+        model="openai/gpt-4o-mini",
+        reasoning_effort="minimal",
+    )
+    output = Qualifier(
+        OpenAIModel(settings, transport=httpx.MockTransport(vendor))
+    ).qualify(context)
+    assert output.mode == "benchmark" and output.status == "VALIDATED"
+    assert output.attempts[0].model == "openai/gpt-4o-mini"
+    assert output.attempts[0].usage == TokenUsage(60, 20)
+
+
 def test_generated_schema_and_prompt_checksums():
     assert (PACK / "qualification.schema.json").read_text(
         encoding="utf-8"

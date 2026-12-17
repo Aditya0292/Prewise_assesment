@@ -13,14 +13,14 @@ The development run freezes a selection under the output parent directory. Held-
 
 Each report contains one score checkpoint per lead, final routing and observed effect counts, classification metrics, field accuracy including nulls, populated-field accuracy, a normalized unsupported-value rate (wrong non-null predictions divided by all predicted non-null values), replay and safety metrics, workflow and provider timing, and usage. Nonpredictions are included as misses in the support denominators. Offline runs report unknown billed cost because they use a shared deterministic extractor. Provider time in benchmark mode measures actual adapter calls, including retries and repairs. Reported cost requires configured USD rates and usage for every attempt.
 
-For the authorized real comparison, configure `LEADPILOT_LLM_API_KEY` and `LEADPILOT_LLM_MODEL` locally (and optionally `LEADPILOT_LLM_PROVIDER=mistral` instead of default `openai`), with optional input and output USD rates per million tokens. Run:
+For the authorized real comparison, configure `LEADPILOT_LLM_API_KEY` and `LEADPILOT_LLM_MODEL` locally (and optionally `LEADPILOT_LLM_PROVIDER` as `openai`, `mistral`, or `openrouter`, plus `LEADPILOT_LLM_REASONING_EFFORT` when supported), with optional input and output USD rates per million tokens. Run:
 
 ```text
 uv run --locked python -m app.evaluate --mode benchmark --variants A B --split dev --out artifacts/benchmark-dev
 uv run --locked python -m app.evaluate --mode benchmark --variants A B --split heldout --out artifacts/heldout
 ```
 
-The real comparison uses the configured Chat Completions extraction provider (`openai` or `mistral`) only within the isolated evaluator. Message delivery and calendar remain simulated. If credentials or billing budget are missing, the command fails explicitly. No actual model inference, billed cost, or real prompt-quality differences were measured in the offline run.
+The real comparison uses the configured Chat Completions extraction provider (`openai`, `mistral`, or `openrouter`) only within the isolated evaluator. Message delivery and calendar remain simulated. If credentials or billing budget are missing, the command fails explicitly. No actual model inference, billed cost, or real prompt-quality differences were measured in the offline run.
 
 ## Observed results and corrective rerun
 
@@ -35,4 +35,16 @@ The original development miss was H03, which expected Hot and Offer but produced
 
 The corrected runs observed no opt-out breaches, all three duplicate cases correct and all three sensitive cases requiring handover correctly routed. Prompt A was selected for the offline run after safety and classification ties, using measured local p95 timing. The deterministic provider treats both prompt variants alike. A separate selection must be frozen using real development predictions before a real held-out evaluation.
 
-Packaged reports: [original development](evidence/evaluation/original-dev/report.md), [original held-out](evidence/evaluation/original-heldout/report.md), [corrected development](evidence/evaluation/corrected-dev/report.md), [corrected held-out](evidence/evaluation/corrected-heldout/report.md), and [final development gate](evidence/evaluation/final-dev/report.md). Each directory includes its companion JSON.
+Packaged reports: [original development](evidence/evaluation/original-dev/report.md), [original held-out](evidence/evaluation/original-heldout/report.md), [corrected development](evidence/evaluation/corrected-dev/report.md), [corrected held-out](evidence/evaluation/corrected-heldout/report.md), [final development gate](evidence/evaluation/final-dev/report.md), [real-model development](evidence/evaluation/benchmark-dev/report.md), and [real-model held-out](evidence/evaluation/benchmark-heldout/report.md). Each directory includes its companion JSON.
+
+## Real-model benchmark (`z-ai/glm-5.3:free` via OpenRouter)
+
+With `LEADPILOT_LLM_PROVIDER=openrouter`, `LEADPILOT_LLM_MODEL=z-ai/glm-5.3:free`, and `LEADPILOT_LLM_REASONING_EFFORT=minimal` (configured USD rates `0/0`), both prompt variants ran on the frozen benchmark:
+
+| Run | Unique leads | Field accuracy | Populated-field accuracy | Unsupported-value rate | Routing | p50/p95 ms | Usage (in / out tokens) |
+|---|---:|---:|---:|---:|---:|---:|---|
+| Benchmark `dev`, Variant A | 16 | 58.9% | 19.3% | 0.0% | 31.2% | 7913.8 / 21663.4 | 27,359 / 4,887 (14 attempts without usage) |
+| Benchmark `dev`, Variant B | 16 | 75.9% | 52.6% | 0.0% | 56.2% | 5148.0 / 15121.3 | 22,360 / 2,978 (17 attempts without usage) |
+| Benchmark `heldout`, Variants A & B | 14 | 54.1% | 0.0% | N/A | 21.4% | 1920.7 / 4405.1 (A) | 0 / 0 (48 attempts hit upstream `429` rate limit) |
+
+On `dev`, **Variant B** was selected and frozen (`0` opt-out breaches, `1/1` sensitive handover, `1/2` duplicate correctness vs `0/2` for A). Variant A's shorter prompt triggered `unsupported_evidence` and `invalid_schema` errors (e.g., `W01`, `D03`) as well as `provider_timeout` / `deadline_exceeded` under free-tier latency; Variant B completed `H03`, `W03`, `W05`, `A03`, `A05`, and `D01` where A failed, though 7 `dev` cases still fell back due to free-tier `provider_unavailable` / `deadline_exceeded`. Immediately afterward, the `heldout` run hit OpenRouter's free-tier daily rate limit (`HTTP 429` on all 14 leads), exercising end-to-end outage containment (`0` opt-out breaches, `2/2` sensitive handovers preserved, `0` unconfirmed sends, all failed extractions routed safely to `REVIEW` at `0.0` confidence using provisional fallback scoring). Mean cost is reported as `unknown` in the aggregate tables because failed attempts lack provider usage metrics. A paid/unthrottled `heldout` benchmark rerun remains needed for clean unseen-split LLM accuracy.

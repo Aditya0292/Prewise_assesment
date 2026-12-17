@@ -15,8 +15,9 @@ from app.runtime import ExtractionRequest, ModelResponse, TokenUsage
 
 OPENAI_ENDPOINT = "https://api.openai.com/v1/chat/completions"
 MISTRAL_ENDPOINT = "https://api.mistral.ai/v1/chat/completions"
+OPENROUTER_ENDPOINT = "https://openrouter.ai/api/v1/chat/completions"
 MAX_RESPONSE_BYTES = 96_000
-MODEL_NAME = re.compile(r"[A-Za-z0-9][A-Za-z0-9._:-]{0,127}\Z")
+MODEL_NAME = re.compile(r"[A-Za-z0-9][A-Za-z0-9._:/-]{0,127}\Z")
 PROVIDER_CODES = frozenset(
     {
         "provider_unavailable",
@@ -56,9 +57,10 @@ class BenchmarkSettings(BaseSettings):
         extra="ignore",
         hide_input_in_errors=True,
     )
-    provider: Literal["openai", "mistral"] = "openai"
+    provider: Literal["openai", "mistral", "openrouter"] = "openai"
     api_key: SecretStr | None = None
     model: str | None = None
+    reasoning_effort: Literal["minimal", "low", "medium", "high"] | None = None
     input_usd_per_million: Annotated[Decimal, Field(ge=0)] | None = None
     output_usd_per_million: Annotated[Decimal, Field(ge=0)] | None = None
 
@@ -97,11 +99,14 @@ class OpenAIModel:
             )
         self.provider = configuration.provider
         self.model = configuration.model
+        self.reasoning_effort = configuration.reasoning_effort
         self._key = key
         self._transport = transport
-        self._endpoint = (
-            MISTRAL_ENDPOINT if self.provider == "mistral" else OPENAI_ENDPOINT
-        )
+        self._endpoint = {
+            "openai": OPENAI_ENDPOINT,
+            "mistral": MISTRAL_ENDPOINT,
+            "openrouter": OPENROUTER_ENDPOINT,
+        }[self.provider]
 
     def extract(self, request: ExtractionRequest) -> ModelResponse:
         return asyncio.run(self._extract(request))
@@ -115,9 +120,11 @@ class OpenAIModel:
             ],
             "response_format": {"type": "json_object"},
         }
-        if self.provider == "mistral":
+        if self.provider in {"mistral", "openrouter"}:
             payload["max_tokens"] = 1800
             payload["temperature"] = 0
+            if self.provider == "openrouter" and self.reasoning_effort is not None:
+                payload["reasoning"] = {"effort": self.reasoning_effort}
         else:
             payload["max_completion_tokens"] = 1800
             payload["store"] = False

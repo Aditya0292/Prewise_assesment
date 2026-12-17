@@ -6,7 +6,7 @@
 | 2. Workflow diagram with handover and failures | Ready | [Architecture](architecture.md) |
 | 3. Versioned prompts, schema and design notes | Ready | [A](../prompts/v1/A.txt), [B](../prompts/v1/B.txt), [repair](../prompts/v1/repair.txt), [schema](../prompts/v1/qualification.schema.json), [qualification](qualification.md) |
 | 4. Scoring rubric | Ready | [Scoring](scoring-rubric.md) |
-| 5. Evaluation report | Offline evidence ready, real comparison pending | [Evaluation](evaluation.md), [held-out JSON](evidence/evaluation/corrected-heldout/report.json), [held-out Markdown](evidence/evaluation/corrected-heldout/report.md), [data](../benchmark/README.md) |
+| 5. Evaluation report | Offline + real `dev` A/B benchmark (`z-ai/glm-5.3:free`, Variant B selected); `heldout` hit free-tier `429` rate limit | [Evaluation](evaluation.md), [offline held-out](evidence/evaluation/corrected-heldout/report.md), [real dev MD](evidence/evaluation/benchmark-dev/report.md), [real dev JSON](evidence/evaluation/benchmark-dev/report.json), [real held-out MD](evidence/evaluation/benchmark-heldout/report.md), [data](../benchmark/README.md) |
 | 6. Mini PRD | Ready | [PRD](mini-prd.md) |
 | 7. Recorded demo | Script ready, recording and accessible video URL pending | [4:40 script](demo.md), [synthetic inputs](../examples/demo.jsonl) |
 | 8. Reflection | Ready | [Reflection](reflection.md) |
@@ -19,7 +19,7 @@ Public repository URL: pending. Accessible video URL: pending. Local Git history
 |---|---|
 | R01 | [Architecture](architecture.md), [independent scenario observations](evidence/independent-smoke.jsonl), [demo paths](demo.md) |
 | R02 | [Qualification](qualification.md), [routing](routing.md), [scoring](scoring-rubric.md) |
-| R03 | [Evaluation](evaluation.md), frozen offline A/B JSON and Markdown, real A/B model execution pending |
+| R03 | [Evaluation](evaluation.md), frozen offline A/B reports, real OpenRouter `dev` A/B report (`B` selected), real `heldout` hit free-tier `429` |
 | R04 | [Delivery](delivery.md), [reliability](reliability.md), [fault matrix](evidence/reliability/fault-matrix.json) |
 | R05 | [Security](security.md), [fault matrix](evidence/reliability/fault-matrix.json) |
 | R06 | [PRD](mini-prd.md), [decisions](decisions.md) |

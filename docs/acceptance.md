@@ -8,7 +8,7 @@ The [submission checklist](submission-checklist.md) records ready evidence and p
 |---|---|---|---|---|
 | R01 | 00–06 | Trace both channels through qualification, CRM, routing and the human and failure paths | Workflow and integrated scenarios | `docs/architecture.md`, `docs/evidence/independent-smoke.jsonl` |
 | R02 | 04–05 | Reject unsupported quotes, repair invalid output, exercise scoring boundaries and advance the no-reply timer | Typed prompt pack and repeatable scoring | `tests/test_p04_qualification.py`, `tests/test_p05_decisions.py` |
-| R03 | 07 | Reconcile a hand-calculated confusion matrix and run both real variants on frozen labelled leads | Comparison and analysis of missed Hot leads | `docs/evidence/evaluation/corrected-heldout/report.json`, real runs pending |
+| R03 | 07 | Reconcile a hand-calculated confusion matrix and run both real variants on frozen labelled leads | Comparison and analysis of missed Hot leads | `docs/evidence/evaluation/benchmark-dev/report.json` (`dev` real A/B complete; unthrottled `heldout` rerun pending) |
 | R04 | 01–06, 09 | Restart a claimed action, replay a cross-channel event, and fail a calendar create without confirmation | Durable CRM, routing and recovery | `tests/test_p06_actions.py`, `docs/evidence/reliability/fault-matrix.json` |
 | R05 | 03–06, 09 | Block manipulation, queued sends after opt-out and over-cap sends, and check redaction canaries | Guardrails and safe audit | `tests/test_p03_security.py`, `docs/evidence/reliability/fault-matrix.json` |
 | R06 | 00, 10 | Review user roles, denominator definitions and operational handover against demo cases | Mini PRD and risk register | `docs/mini-prd.md`, `docs/decisions.md` |
