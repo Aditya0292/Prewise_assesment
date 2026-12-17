@@ -23,7 +23,7 @@ Public repository URL: https://github.com/Aditya0292/Prewise_assesment. Accessib
 | R04 | [Delivery](delivery.md), [reliability](reliability.md), [fault matrix](evidence/reliability/fault-matrix.json) |
 | R05 | [Security](security.md), [fault matrix](evidence/reliability/fault-matrix.json) |
 | R06 | [PRD](mini-prd.md), [decisions](decisions.md) |
-| R07 | Local reproducibility, [walkthrough and AI disclosure](walkthrough.md), publication history and video pending |
+| R07 | Local reproducibility, [walkthrough and AI disclosure](walkthrough.md), [GitHub repo](https://github.com/Aditya0292/Prewise_assesment) ready, video pending |
 | B01 | Live messaging sandbox receipt pending |
 | B02 | [Local redacted traces](evidence/phase08-delivery-trace.jsonl), 6 allowlisted stage runs verified in LangSmith project `leadpilot-assessment` |
 | B03 | [Qualification](qualification.md), [multilingual tests](../tests/test_p04_qualification.py), [evaluation](evaluation.md) |
