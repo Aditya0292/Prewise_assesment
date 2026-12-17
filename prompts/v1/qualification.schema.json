@@ -1,0 +1,432 @@
+{
+  "$defs": {
+    "Budget": {
+      "additionalProperties": false,
+      "properties": {
+        "currency": {
+          "anyOf": [
+            {
+              "enum": [
+                "INR",
+                "USD",
+                "EUR",
+                "GBP"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Currency"
+        },
+        "max_amount": {
+          "anyOf": [
+            {
+              "maximum": 1000000000000.0,
+              "minimum": 0.0,
+              "type": "number"
+            },
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Max Amount"
+        },
+        "min_amount": {
+          "anyOf": [
+            {
+              "maximum": 1000000000000.0,
+              "minimum": 0.0,
+              "type": "number"
+            },
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Min Amount"
+        }
+      },
+      "required": [
+        "currency",
+        "min_amount",
+        "max_amount"
+      ],
+      "title": "Budget",
+      "type": "object"
+    },
+    "Conflict": {
+      "additionalProperties": false,
+      "properties": {
+        "field": {
+          "enum": [
+            "need",
+            "company",
+            "location",
+            "budget",
+            "timeline",
+            "authority",
+            "intent"
+          ],
+          "title": "Field",
+          "type": "string"
+        },
+        "turn_ids": {
+          "items": {
+            "pattern": "^[A-Za-z0-9_-]{1,64}$",
+            "type": "string"
+          },
+          "maxItems": 4,
+          "minItems": 1,
+          "title": "Turn Ids",
+          "type": "array"
+        }
+      },
+      "required": [
+        "field",
+        "turn_ids"
+      ],
+      "title": "Conflict",
+      "type": "object"
+    },
+    "Evidence_Annotated_str__StringConstraints__": {
+      "additionalProperties": false,
+      "properties": {
+        "quote": {
+          "maxLength": 360,
+          "minLength": 1,
+          "title": "Quote",
+          "type": "string"
+        },
+        "turn_id": {
+          "pattern": "^[A-Za-z0-9_-]{1,64}$",
+          "title": "Turn Id",
+          "type": "string"
+        },
+        "value": {
+          "maxLength": 240,
+          "minLength": 1,
+          "title": "Value",
+          "type": "string"
+        }
+      },
+      "required": [
+        "value",
+        "turn_id",
+        "quote"
+      ],
+      "title": "Evidence[Annotated[str, StringConstraints]]",
+      "type": "object"
+    },
+    "Evidence_Budget_": {
+      "additionalProperties": false,
+      "properties": {
+        "quote": {
+          "maxLength": 360,
+          "minLength": 1,
+          "title": "Quote",
+          "type": "string"
+        },
+        "turn_id": {
+          "pattern": "^[A-Za-z0-9_-]{1,64}$",
+          "title": "Turn Id",
+          "type": "string"
+        },
+        "value": {
+          "$ref": "#/$defs/Budget"
+        }
+      },
+      "required": [
+        "value",
+        "turn_id",
+        "quote"
+      ],
+      "title": "Evidence[Budget]",
+      "type": "object"
+    },
+    "Evidence_Literal__decision_maker____recommender____other___": {
+      "additionalProperties": false,
+      "properties": {
+        "quote": {
+          "maxLength": 360,
+          "minLength": 1,
+          "title": "Quote",
+          "type": "string"
+        },
+        "turn_id": {
+          "pattern": "^[A-Za-z0-9_-]{1,64}$",
+          "title": "Turn Id",
+          "type": "string"
+        },
+        "value": {
+          "enum": [
+            "decision_maker",
+            "recommender",
+            "other"
+          ],
+          "title": "Value",
+          "type": "string"
+        }
+      },
+      "required": [
+        "value",
+        "turn_id",
+        "quote"
+      ],
+      "title": "Evidence[Literal['decision_maker', 'recommender', 'other']]",
+      "type": "object"
+    },
+    "Evidence_Literal__purchase____exploring____non_buyer____unclear___": {
+      "additionalProperties": false,
+      "properties": {
+        "quote": {
+          "maxLength": 360,
+          "minLength": 1,
+          "title": "Quote",
+          "type": "string"
+        },
+        "turn_id": {
+          "pattern": "^[A-Za-z0-9_-]{1,64}$",
+          "title": "Turn Id",
+          "type": "string"
+        },
+        "value": {
+          "enum": [
+            "purchase",
+            "exploring",
+            "non_buyer",
+            "unclear"
+          ],
+          "title": "Value",
+          "type": "string"
+        }
+      },
+      "required": [
+        "value",
+        "turn_id",
+        "quote"
+      ],
+      "title": "Evidence[Literal['purchase', 'exploring', 'non_buyer', 'unclear']]",
+      "type": "object"
+    },
+    "Evidence_Timeline_": {
+      "additionalProperties": false,
+      "properties": {
+        "quote": {
+          "maxLength": 360,
+          "minLength": 1,
+          "title": "Quote",
+          "type": "string"
+        },
+        "turn_id": {
+          "pattern": "^[A-Za-z0-9_-]{1,64}$",
+          "title": "Turn Id",
+          "type": "string"
+        },
+        "value": {
+          "$ref": "#/$defs/Timeline"
+        }
+      },
+      "required": [
+        "value",
+        "turn_id",
+        "quote"
+      ],
+      "title": "Evidence[Timeline]",
+      "type": "object"
+    },
+    "Timeline": {
+      "additionalProperties": false,
+      "properties": {
+        "max_days": {
+          "anyOf": [
+            {
+              "maximum": 3650,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Max Days"
+        },
+        "min_days": {
+          "anyOf": [
+            {
+              "maximum": 3650,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Min Days"
+        },
+        "original": {
+          "maxLength": 360,
+          "minLength": 1,
+          "title": "Original",
+          "type": "string"
+        }
+      },
+      "required": [
+        "min_days",
+        "max_days",
+        "original"
+      ],
+      "title": "Timeline",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "authority": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Evidence_Literal__decision_maker____recommender____other___"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "budget": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Evidence_Budget_"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "company": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Evidence_Annotated_str__StringConstraints__"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "conflicts": {
+      "items": {
+        "$ref": "#/$defs/Conflict"
+      },
+      "maxItems": 7,
+      "title": "Conflicts",
+      "type": "array"
+    },
+    "intent": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Evidence_Literal__purchase____exploring____non_buyer____unclear___"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "language": {
+      "enum": [
+        "en",
+        "hi",
+        "mr",
+        "hi-Latn",
+        "mr-Latn",
+        "mixed",
+        "und"
+      ],
+      "title": "Language",
+      "type": "string"
+    },
+    "location": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Evidence_Annotated_str__StringConstraints__"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "missing_fields": {
+      "items": {
+        "enum": [
+          "need",
+          "company",
+          "location",
+          "budget",
+          "timeline",
+          "authority",
+          "intent"
+        ],
+        "type": "string"
+      },
+      "maxItems": 7,
+      "title": "Missing Fields",
+      "type": "array"
+    },
+    "need": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Evidence_Annotated_str__StringConstraints__"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "risk_flags": {
+      "items": {
+        "enum": [
+          "human_request",
+          "complaint",
+          "legal",
+          "abuse",
+          "opt_out",
+          "manipulation",
+          "uncertain"
+        ],
+        "type": "string"
+      },
+      "maxItems": 7,
+      "title": "Risk Flags",
+      "type": "array"
+    },
+    "timeline": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Evidence_Timeline_"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  },
+  "required": [
+    "language",
+    "need",
+    "company",
+    "location",
+    "budget",
+    "timeline",
+    "authority",
+    "intent",
+    "risk_flags",
+    "missing_fields",
+    "conflicts"
+  ],
+  "title": "Qualification",
+  "type": "object"
+}

@@ -1,0 +1,26 @@
+{
+  "version": "v1",
+  "weights": {"need": 20, "budget": 20, "intent": 20, "timeline": 15, "authority": 15, "fit": 10},
+  "thresholds": {"cold_min": 0, "warm_min": 40, "hot_min": 75},
+  "budget_floor": {"currency": "INR", "amount": 50000},
+  "confidence": {
+    "review_below": 0.70,
+    "clarify_below": 0.85,
+    "penalties": {"material_contradiction": 0.40, "unsupported_critical_claim": 0.35, "ambiguous_intent": 0.20, "low_language_certainty": 0.10}
+  },
+  "routing_precedence": ["apply_suppression", "create_independent_urgent_review", "enforce_outreach_blocks", "consider_clarification", "route_by_label"],
+  "urgent_review_reasons": ["human_request", "complaint", "legal", "abuse"],
+  "outreach_blocks": ["suppressed", "automation_paused", "identity_conflict", "human_owned", "manipulation", "unsafe_recipient", "retry_exhausted", "low_confidence", "quota_exhausted"],
+  "terminal_states": {
+    "automated_cycle": ["PARKED", "SUPPRESSED", "HUMAN_REVIEW", "BOOKED", "FAILED"],
+    "outbox": ["SUCCEEDED", "CANCELLED", "FAILED", "UNRESOLVED"]
+  },
+  "limits": {
+    "outbound_per_decision": 1,
+    "automated_messages_per_window": 6,
+    "unsolicited_reminders_per_window": 1,
+    "rolling_window_hours": 24,
+    "clarification_questions_per_qualification": 2,
+    "clarification_no_reply_hours": 24
+  }
+}
