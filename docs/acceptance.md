@@ -14,7 +14,7 @@ The [submission checklist](submission-checklist.md) records ready evidence and p
 | R06 | 00, 10 | Review user roles, denominator definitions and operational handover against demo cases | Mini PRD and risk register | `docs/mini-prd.md`, `docs/decisions.md` |
 | R07 | 01–10 | Run the quickstart from a clean checkout and verify all submission links and demo length | README, history, disclosure and recorded walkthrough | `README.md`, `docs/submission-checklist.md` |
 | B01 | 08 | Validate a signed sandbox receipt and verify an allowlisted successful provider effect | Real Instagram or WhatsApp sandbox evidence | `docs/bonus.md` (live sandbox receipt pending) |
-| B02 | 08 | Check exported traces for private canaries and tolerate exporter failure | Redacted LangSmith or Langfuse trace | `docs/evidence/phase08-trace.jsonl`, hosted trace pending |
+| B02 | 08 | Check exported traces for private canaries and tolerate exporter failure | Redacted LangSmith or Langfuse trace | `docs/evidence/phase08-delivery-trace.jsonl` (6 allowlisted runs verified in LangSmith project `leadpilot-assessment`) |
 | B03 | 04, 08 | Compare paired multilingual inputs and assert localized routing templates | Language results by case and language | `docs/bonus.md`, `tests/test_p04_qualification.py` |
 | B04 | 08 | Authenticate, inspect a lead, claim a review, correct and refresh | Reviewer dashboard | `tests/test_p08_bonus.py`, `docs/evidence/phase08-dashboard.png` |
 | B05 | 08 | Correct a case, compare before and after, and require approval before promotion | Reviewed policy feedback loop | `docs/bonus.md`, `tests/test_p08_bonus.py` |

@@ -349,6 +349,7 @@ Completed the Phase 10 submission package, fixed the `B01` evidence-path regress
 | `docs/demo.md`, `examples/demo.jsonl`, `docs/evidence/demo-observed.jsonl` | 4:40 timed demo script and deterministic synthetic payloads covering Hot booking, Warm follow-up, Cold park, and adversarial/complaint replay |
 | `tests/test_p10_submission.py`, `docs/build-log.md` | End-to-end execution of the 4 demo paths against PostgreSQL, report/artifact consistency checks, and final Phase 10 receipt |
 | `app/qualification/provider.py`, `.env.example`, `tests/test_p04_qualification.py`, `docs/qualification.md`, `docs/evaluation.md` | Added configurable `LEADPILOT_LLM_PROVIDER` (`openai` or `mistral`) and mock-transport tests; live Mistral smoke (`mistral-small-latest`) returned HTTP 402 (`billing_no_api_budget_configured`), leaving `app.evaluate --mode benchmark` blocked until an active funded LLM API key is configured |
+| `docs/bonus.md`, `docs/acceptance.md`, `docs/submission-checklist.md`, `README.md` | Verified `B02` live LangSmith export (`python -m app.trace_export --input docs/evidence/phase08-delivery-trace.jsonl --out artifacts/phase08-langsmith-export.jsonl --langsmith-project leadpilot-assessment`): 6 allowlisted stage runs (`input_gate`, `extraction`, `validation`, `scoring`, `routing`, `delivery`) confirmed in LangSmith |
 
 | Check | Observed result |
 |---|---|

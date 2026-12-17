@@ -2,7 +2,7 @@
 
 | Feature | Implementation | Evidence and status |
 |---|---|---|
-| Observability | Local allowlisted JSONL sink and explicit LangSmith exporter | Six linked stages in [redacted delivery trace](evidence/phase08-delivery-trace.jsonl). Local verified, remote export contract mocked. Live LangSmith not exercised. |
+| Observability | Local allowlisted JSONL sink and explicit LangSmith exporter | Six linked stages in [redacted delivery trace](evidence/phase08-delivery-trace.jsonl). Local verified, remote export contract mocked, and 6 allowlisted runs exported and verified in LangSmith project `leadpilot-assessment`. |
 | Multilingual | Paired English, Hindi, Marathi, Hinglish and Roman Marathi inputs and approved offer templates | Five local delivery scenarios passed. Mixed-script opt-out and regional complaint passed. |
 | Reviewer dashboard | Local browser UI backed by scoped reviewer APIs | Edge browser verified login, claim, filter, detail, correction, approval, promotion, refresh and mobile layout. [Desktop screenshot](evidence/phase08-dashboard.png) and [mobile screenshot](evidence/phase08-dashboard-mobile.png). |
 | Feedback | Versioned correction, administrator approval, development regression and candidate threshold comparison | Synthetic comparison improved from 0/1 to 1/1 approved correction with zero measured regressions. Explicit promotion changed subsequent scores and retained the old policy and decision. |
@@ -28,7 +28,7 @@ The application emits allowlisted stage names, opaque correlation UUIDs, timesta
 uv run --locked python -m app.trace_export --input artifacts/traces.jsonl --out artifacts/redacted-traces.jsonl
 ```
 
-The exporter re-applies the field/value allowlist. An optional, explicitly authorized LangSmith export accepts `--langsmith-project` and requires `LANGSMITH_API_KEY` in the local environment. The remote endpoint remains unverified. The local sink is diagnostic and does not replace the durable PostgreSQL audit history.
+The exporter re-applies the field/value allowlist. An explicitly authorized LangSmith export accepts `--langsmith-project` and requires `LANGSMITH_API_KEY` in the local environment; 6 allowlisted stage runs (`leadpilot.input_gate`, `extraction`, `validation`, `scoring`, `routing`, `delivery`) were exported and verified in LangSmith project `leadpilot-assessment`. The local sink is diagnostic and does not replace the durable PostgreSQL audit history.
 
 ## Multilingual results
 

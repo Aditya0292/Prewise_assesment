@@ -25,7 +25,7 @@ Public repository URL: pending. Accessible video URL: pending. Local Git history
 | R06 | [PRD](mini-prd.md), [decisions](decisions.md) |
 | R07 | Local reproducibility, [walkthrough and AI disclosure](walkthrough.md), publication history and video pending |
 | B01 | Live messaging sandbox receipt pending |
-| B02 | [Local redacted traces](evidence/phase08-trace.jsonl), hosted trace evidence pending |
+| B02 | [Local redacted traces](evidence/phase08-delivery-trace.jsonl), 6 allowlisted stage runs verified in LangSmith project `leadpilot-assessment` |
 | B03 | [Qualification](qualification.md), [multilingual tests](../tests/test_p04_qualification.py), [evaluation](evaluation.md) |
 | B04 | [Dashboard screenshot](evidence/phase08-dashboard.png), [reviewer workflow](bonus.md) |
 | B05 | [Feedback workflow](bonus.md), [tests](../tests/test_p08_bonus.py) |
