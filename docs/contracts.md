@@ -1,4 +1,4 @@
-# LeadPilot contracts
+# NextGen Lead contracts
 
 ## HTTP and trust
 

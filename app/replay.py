@@ -11,7 +11,7 @@ from app.webhooks import MAX_BODY_BYTES, SIMULATOR_HEADER
 
 def main() -> int:
     parser = argparse.ArgumentParser(
-        description="Replay a synthetic webhook on local LeadPilot"
+        description="Replay a synthetic webhook on local NextGen Lead"
     )
     parser.add_argument("--source", choices=("website", "instagram"), required=True)
     parser.add_argument("--payload", type=Path, required=True)

@@ -1,6 +1,6 @@
-# LeadPilot architecture
+# NextGen Lead architecture
 
-LeadPilot helps sales reviewers identify qualified enquiries, handle sensitive conversations, and follow up across website and Instagram. The demo defaults to synthetic records and local adapters. One FastAPI process and one independently restartable worker share PostgreSQL. LangGraph coordinates bounded qualification and branching. SQLAlchemy and Alembic manage the relational schema and migrations. The runtime configuration restricts PostgreSQL to local loopback. A hosted PostgreSQL or Supabase deployment remains unverified.
+NextGen Lead helps sales reviewers identify qualified enquiries, handle sensitive conversations, and follow up across website and Instagram. The demo defaults to synthetic records and local adapters. One FastAPI process and one independently restartable worker share PostgreSQL. LangGraph coordinates bounded qualification and branching. SQLAlchemy and Alembic manage the relational schema and migrations. The runtime configuration restricts PostgreSQL to local loopback. A hosted PostgreSQL or Supabase deployment remains unverified.
 
 ```mermaid
 flowchart TD

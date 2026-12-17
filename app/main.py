@@ -40,7 +40,7 @@ def create_app(
             if engine is None:
                 database.dispose()
 
-    app = FastAPI(title="LeadPilot", lifespan=lifespan)
+    app = FastAPI(title="NextGen Lead", lifespan=lifespan)
     intake = Intake(database, clock, id_factory)
     app.include_router(
         webhook_router(

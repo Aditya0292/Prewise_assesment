@@ -1,10 +1,10 @@
-# LeadPilot
+# NextGen Lead
 
-LeadPilot is a synthetic lead-qualification and CRM assessment project. It accepts website and Instagram-style events, links verified synthetic identities, records consent and safety escalations immediately, qualifies enquiries via schema-validated extraction, scores and routes leads through a LangGraph workflow, and delivers simulated outreach and calendar bookings through a lease-fenced PostgreSQL outbox. See the [architecture](docs/architecture.md) and [build log](docs/build-log.md) for full details.
+**NextGen Lead** is a synthetic lead-qualification and CRM automation system. It accepts website and Instagram-style events, links verified synthetic identities, records consent and safety escalations immediately, qualifies enquiries via schema-validated extraction, scores and routes leads through a LangGraph workflow, and delivers simulated outreach and calendar bookings through a lease-fenced PostgreSQL outbox. See the [architecture](docs/architecture.md) and [build log](docs/build-log.md) for full details.
 
 ## Architecture & Workflow
 
-LeadPilot runs as a **PostgreSQL-backed modular monolith**: a FastAPI HTTP service handles intake and the authenticated reviewer workspace (`/dashboard`), while restartable workers (`app.qualify`, `app.converse`, `app.dispatch`) drain durable PostgreSQL queues.
+NextGen Lead runs as a **PostgreSQL-backed modular monolith**: a FastAPI HTTP service handles intake and the authenticated reviewer workspace (`/dashboard`), while restartable workers (`app.qualify`, `app.converse`, `app.dispatch`) drain durable PostgreSQL queues.
 
 ```mermaid
 flowchart TD
@@ -24,6 +24,18 @@ flowchart TD
 ```
 
 **Stack rationale:** **FastAPI + Pydantic v2** enforce strict ingress and schema validation; **PostgreSQL + Alembic** guarantee atomic intake, identity locking, quota reservation, and outbox lease fencing; **LangGraph** coordinates restartable qualification -> scoring -> routing transitions; and **provider ports** isolate deterministic offline adapters from live OpenAI/Mistral/OpenRouter, Google Calendar, and LangSmith integrations.
+
+## Reviewer Dashboard UI
+
+The authenticated reviewer workspace (`/dashboard`, loopback-only, strict CSP with zero inline scripts/styles and `textContent`-only rendering) provides a dark bento-grid operations view for claiming urgent reviews, inspecting rubric signal breakdowns and exact customer quotes, recording opt-outs, and comparing/promoting threshold policies.
+
+**Desktop Workspace (`1280×940`):**
+
+![NextGen Lead Reviewer Dashboard — Desktop](docs/evidence/phase08-dashboard.png)
+
+**Mobile Responsive View (`390×844`):**
+
+![NextGen Lead Reviewer Dashboard — Mobile](docs/evidence/phase08-dashboard-mobile.png)
 
 ## Key Assumptions & Design Defenses
 
@@ -118,3 +130,7 @@ uv run --locked python -m ruff format --check .
 ```
 
 `LEADPILOT_MODE` defaults to `offline`. `LEADPILOT_DATABASE_URL` configures the local application database and `LEADPILOT_TEST_DATABASE_URL` selects the isolated test service. `LEADPILOT_LIVE_ENABLED` defaults to false. The runtime accepts offline mode only and restricts PostgreSQL to loopback. The isolated evaluator supports benchmark mode with configured `openai`, `mistral`, or `openrouter` credentials; see [evaluation](docs/evaluation.md) for the real-model `dev` comparison (`z-ai/glm-5.3:free`, Variant B selected) and the `heldout` free-tier `429` rate-limit containment run. Hosted database, external messaging delivery, and live calendar operations remain unverified; redacted LangSmith trace export (`B02`) was verified in project `leadpilot-assessment`. The simulator and reviewer tokens, administrator IDs, automation pause, rate limits, clarification timer and optional model settings are documented in [.env.example](.env.example). Keep local credentials outside the submission archive.
+
+## License & Evaluation Terms
+
+Copyright (c) 2026 Aditya (`@Aditya0292`). All rights reserved. See [LICENSE](LICENSE): evaluators may view, clone, and run this repository locally for technical assessment, while commercial, production, or internal business use requires separate written authorization from the author.

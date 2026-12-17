@@ -1,6 +1,6 @@
 # Implementation reflection
 
-LeadPilot separates durable intake, bounded extraction, deterministic scoring and side effects. The model provides structured facts with evidence. The database owns consent, identity, decision versions and job leases. This design makes replay and handover easier to explain, while requiring more transaction and recovery logic.
+NextGen Lead separates durable intake, bounded extraction, deterministic scoring and side effects. The model provides structured facts with evidence. The database owns consent, identity, decision versions and job leases. This design makes replay and handover easier to explain, while requiring more transaction and recovery logic.
 
 The corrected synthetic benchmark matched 30/30 lead labels with 11/11 Hot recall per offline variant, and the independent scenario checker passed all 16 cases. These are small, authored cases. They do not establish real-model accuracy. The original development run missed a planned purchase because the recognizer could not extract its need; the corrected rerun preserved the original results and labels.
 

@@ -14,7 +14,7 @@ The [demo inputs](../examples/demo.jsonl) contain exact source, event IDs, ident
 
 | Time | Screen and narration |
 |---|---|
-| 0:00–0:20 | Introduce LeadPilot. Show the workflow diagram and explain the offline mode with synthetic inputs and simulated external effects. |
+| 0:00–0:20 | Introduce NextGen Lead. Show the workflow diagram and explain the offline mode with synthetic inputs and simulated external effects. |
 | 0:20–1:30 | Show the Hot case. The studio owner has a specific ERP requirement, INR 250,000 budget and an 18-day timeline. The worker queues and sends an offer, the linked Instagram reply selects the first slot, and the simulated calendar returns a confirmed booking. Show one meeting, two outbound messages and one confirmation. |
 | 1:30–2:10 | Show the tailoring website case. The need, below-floor budget and 60-day timeline produce Warm and one follow-up. |
 | 2:10–2:35 | Show the free-learning case. Cold parks with zero messages. |

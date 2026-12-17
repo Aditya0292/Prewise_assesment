@@ -14,7 +14,7 @@ from app.settings import Settings
 
 def main() -> int:
     parser = argparse.ArgumentParser(
-        description="Run one offline LeadPilot conversation step"
+        description="Run one offline NextGen Lead conversation step"
     )
     parser.add_argument("command", choices=["run-one"])
     parser.parse_args()

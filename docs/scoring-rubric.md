@@ -1,4 +1,4 @@
-# LeadPilot scoring rubric v1
+# NextGen Lead scoring rubric v1
 
 The six signals contribute up to 100 points. Only independently validated customer evidence supplies the values.
 

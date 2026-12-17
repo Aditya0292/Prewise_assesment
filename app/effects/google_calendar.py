@@ -119,7 +119,7 @@ class GoogleCalendar:
             params={"sendUpdates": "none", "conferenceDataVersion": 1},
             json={
                 "id": event_id,
-                "summary": "LeadPilot consultation",
+                "summary": "NextGen Lead consultation",
                 "start": {"dateTime": slot.starts_at.isoformat()},
                 "end": {"dateTime": (slot.starts_at + SLOT_LENGTH).isoformat()},
                 "extendedProperties": {"private": {"leadpilotId": event_id}},

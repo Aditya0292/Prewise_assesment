@@ -1,1 +1,1 @@
-"""LeadPilot service."""
+"""NextGen Lead service."""

@@ -21,7 +21,7 @@ The isolated batch contains 40 distinct verified leads and 10 exact replays. One
 | Definite transient rejection | Wait for the recorded retry deadline. The worker uses bounded backoff. An eligible terminal failure can be reopened using `python -m app.dispatch replay ACTION_UUID`. |
 | Uncertain delivery | Inspect the redacted action and provider receipt. Verify the provider outcome before deciding on a manual recovery. |
 | Failed migration | Stop workers, inspect the revision with `python -m alembic current`, and inspect the masked failure. Restore a known backup if needed and verify migrations against a disposable copy before reopening service. |
-| Model outage | The bounded attempt journal preserves errors. LeadPilot records provisional assessment and review. Keep dispatch restrictions in effect. |
+| Model outage | The bounded attempt journal preserves errors. NextGen Lead records provisional assessment and review. Keep dispatch restrictions in effect. |
 | Trace sink outage | Repair permissions or the trace destination. Operational state is durable in PostgreSQL and continues without the trace sink. |
 | Concurrent reviewer takeover | Refresh the lead version and queue; only the winning owner may update the lead. |
 

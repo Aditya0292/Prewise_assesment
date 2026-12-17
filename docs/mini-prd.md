@@ -1,4 +1,4 @@
-# LeadPilot mini PRD
+# NextGen Lead mini PRD
 
 ## Problem and users
 

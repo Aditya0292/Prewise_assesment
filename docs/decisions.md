@@ -1,4 +1,4 @@
-# LeadPilot design decisions
+# NextGen Lead design decisions
 
 ## Scoring and outreach
 

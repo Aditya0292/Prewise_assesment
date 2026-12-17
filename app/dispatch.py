@@ -16,7 +16,7 @@ from app.settings import Settings
 
 def main() -> int:
     parser = argparse.ArgumentParser(
-        description="Supervise the offline LeadPilot delivery worker"
+        description="Supervise the offline NextGen Lead delivery worker"
     )
     commands = parser.add_subparsers(dest="command", required=True)
     commands.add_parser("run-one")

@@ -170,7 +170,7 @@ def render_report(runs, selection):
         return "N/A" if value is None else f"{value:.1%}"
 
     lines = [
-        "# LeadPilot evaluation",
+        "# NextGen Lead evaluation",
         "",
         f"Mode **{runs[0]['mode']}**, split **{runs[0]['split']}**.",
         "Offline A and B use the same deterministic extractor. Their results measure workflow behavior. Real model comparison requires benchmark mode."
