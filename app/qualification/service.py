@@ -150,7 +150,14 @@ class Qualifier:
                 timeout_seconds=min(remaining, ATTEMPT_SECONDS),
                 repair=repair,
             )
-            outcome, retry, model, usage, raw = "validated", False, None, None, ""
+            outcome, retry, model, usage, raw, details = (
+                "validated",
+                False,
+                None,
+                None,
+                "",
+                (),
+            )
             try:
                 response = self.provider.extract(request)
                 if isinstance(response, ModelResponse):
@@ -165,7 +172,7 @@ class Qualifier:
                     raise InvalidEvidence("output_too_large")
                 facts = validate_response(raw, context)
             except InvalidEvidence as problem:
-                outcome = problem.code
+                outcome, details = problem.code, problem.details
             except ProviderFailure as failure:
                 known = failure.code in PROVIDER_CODES
                 outcome = failure.code if known else "provider_response_invalid"
@@ -208,7 +215,7 @@ class Qualifier:
             }:
                 repair = True
                 repair_input = {
-                    "validation_codes": [outcome],
+                    "validation_codes": [outcome, *details],
                     "rejected_output": redacted_rejection(raw),
                 }
             elif retry:

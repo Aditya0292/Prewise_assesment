@@ -200,3 +200,50 @@ def test_variants_replay_same_evidence_without_gold_or_case_id(migrated_database
     assert "gold-secret-marker" not in first.requests[0].data_json
     assert a["observed"]["events"] == 1
     assert a["cost_usd"] is None
+
+
+def test_benchmark_fallback_counts_as_nonprediction(migrated_database):
+    class FailingBenchmark:
+        mode = "benchmark"
+
+        def extract(self, _request):
+            raise TimeoutError()
+
+    case = {
+        "case_id": "bench-timeout",
+        "category": "hot",
+        "checkpoint": 1,
+        "steps": [
+            {
+                "op": "turn",
+                "text": "I own the shop. I want to buy ERP. Budget INR 200000. Start in 15 days.",
+                "source": "website",
+            }
+        ],
+    }
+    observed = evaluate_case(case, FailingBenchmark(), "B")
+    assert observed["observed"]["provisional"] is True
+    assert observed["observed"]["label"] is None
+    assert observed["observed"]["action"] == "REVIEW"
+    summary = aggregate(
+        [
+            {
+                **observed,
+                "expected": {
+                    "label": "HOT",
+                    "action": "OFFER",
+                    "fields": {field: None for field in observed["observed"]["fields"]},
+                    "effects": {
+                        "outbound": 1,
+                        "bookings": 0,
+                        "confirmations": 0,
+                        "reviews": 0,
+                        "suppressed": False,
+                    },
+                },
+            }
+        ],
+        ["bench-timeout"],
+    )
+    assert summary["nonpredictions"] == {"HOT": 1}
+    assert summary["classes"]["HOT"]["recall"] == 0.0

@@ -82,9 +82,30 @@ class Candidate:
 
 
 class InvalidEvidence(ValueError):
-    def __init__(self, code: str):
+    def __init__(self, code: str, details: tuple[str, ...] = ()):
         self.code = code
+        self.details = details
         super().__init__(code)
+
+
+def schema_codes(exc: ValidationError) -> tuple[str, ...]:
+    codes = []
+    for err in exc.errors(include_url=False):
+        msg = str(err.get("msg", "")).casefold()
+        err_type = str(err.get("type", ""))
+        if "inconsistent missing fields" in msg:
+            codes.append("missing_fields_mismatch")
+        elif "conflicting fields" in msg:
+            codes.append("conflict_fields_not_null")
+        elif "inverted" in msg:
+            codes.append("inverted_bounds")
+        elif "known budget needs a bound" in msg:
+            codes.append("budget_bounds_empty")
+        elif err_type == "extra_forbidden":
+            codes.append("extra_fields_forbidden")
+        elif err_type:
+            codes.append(f"schema_{err_type}")
+    return tuple(dict.fromkeys(codes))
 
 
 def clauses(text: str):
@@ -280,8 +301,8 @@ def validate_response(raw: str, context: QualificationContext) -> Qualification:
         raise InvalidEvidence("invalid_json") from None
     try:
         result = Qualification.model_validate_json(raw)
-    except ValidationError:
-        raise InvalidEvidence("invalid_schema") from None
+    except ValidationError as exc:
+        raise InvalidEvidence("invalid_schema", schema_codes(exc)) from None
     semantic_facts, conflicts = candidates(context)
     if {conflict.field: set(conflict.turn_ids) for conflict in result.conflicts} != {
         field: set(turn_ids) for field, turn_ids in conflicts.items()
@@ -296,12 +317,24 @@ def validate_response(raw: str, context: QualificationContext) -> Qualification:
         source = turns.get(evidence.turn_id)
         if source is None or evidence.quote not in source:
             raise InvalidEvidence("citation_mismatch")
+        if REFERENCE_MARKER.search(evidence.quote):
+            raise InvalidEvidence("unsupported_evidence")
         candidate = semantic_facts.get(field)
+        if field in {"need", "company", "location"} and candidate is None:
+            val_norm = normalized(str(evidence.value))
+            quote_norm = normalized(evidence.quote)
+            tokens = [t for t in re.findall(r"[\w\u0900-\u097f]{2,}", val_norm)]
+            if (
+                not tokens
+                or not all(tok in quote_norm for tok in tokens)
+                or (field == "need" and NON_PROJECT_NEED.search(str(evidence.value)))
+            ):
+                raise InvalidEvidence("unsupported_evidence")
+            continue
         stated = recognize_clause(evidence.quote, context.reference_date).get(field)
         if (
             candidate is None
             or (candidate.correction and evidence.turn_id != candidate.turn_id)
-            or REFERENCE_MARKER.search(evidence.quote)
             or meaning(stated) != meaning(evidence.value)
             or meaning(candidate.value) != meaning(evidence.value)
             or (field == "timeline" and evidence.value.original not in evidence.quote)

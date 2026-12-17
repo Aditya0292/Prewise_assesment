@@ -260,6 +260,35 @@ def test_invalid_json_repairs_once_with_redacted_diagnostics():
     assert repaired_data["rejected_output"] == {"body": "omitted"}
 
 
+def test_schema_repair_receives_allowlisted_code_and_allows_paraphrased_need():
+    context = scoped_context(
+        (Turn("t1", "Looking to roll out inventory CRM. Budget ₹2 lakh."),), REFERENCE
+    )
+    bad = offline_proposal(context).model_dump(mode="json")
+    bad["missing_fields"] = ["need"]  # Omits company, location, timeline, etc.
+    good = offline_proposal(context).model_dump(mode="json")
+    good["need"] = {
+        "turn_id": "t1",
+        "quote": "Looking to roll out inventory CRM",
+        "value": "inventory CRM",
+    }
+    good["missing_fields"] = [f for f in good["missing_fields"] if f != "need"]
+    provider = FakeModel(outcomes=deque([json.dumps(bad), json.dumps(good)]))
+    result = Qualifier(provider).qualify(context)
+    assert result.status == "VALIDATED"
+    assert result.facts.need.value == "inventory CRM"
+    repair_payload = json.loads(provider.calls[1].data_json)
+    assert repair_payload["validation_codes"] == [
+        "invalid_schema",
+        "missing_fields_mismatch",
+    ]
+
+    hallucinated = json.loads(json.dumps(good))
+    hallucinated["need"]["value"] = "unrelated billing suite"
+    with pytest.raises(InvalidEvidence, match="unsupported_evidence"):
+        validate_response(json.dumps(hallucinated), context)
+
+
 @pytest.mark.parametrize(
     "responses,count,repair_count,error",
     [

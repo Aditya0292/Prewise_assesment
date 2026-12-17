@@ -4,6 +4,7 @@ import json
 import math
 import os
 import re
+import threading
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
 from uuid import UUID
@@ -86,6 +87,7 @@ NUMBERS = {
     "questions",
 }
 PATH = Path(__file__).resolve().parents[1] / "artifacts" / "traces.jsonl"
+_SINK_LOCK = threading.Lock()
 
 
 def sanitize(row: dict) -> dict:
@@ -131,9 +133,10 @@ def local_sink(row: dict) -> None:
     path = Path(os.environ.get("LEADPILOT_TRACE_PATH", str(PATH)))
     path.parent.mkdir(parents=True, exist_ok=True)
     encoded = (json.dumps(row, separators=(",", ":")) + "\n").encode()
-    # One small append, independent of any PostgreSQL transaction.
-    with path.open("ab", buffering=0) as handle:
-        handle.write(encoded)
+    # Serialize appends across threads/workers independent of any PostgreSQL transaction.
+    with _SINK_LOCK:
+        with path.open("ab", buffering=0) as handle:
+            handle.write(encoded)
 
 
 def emit(stage: str, correlation_id, **fields) -> None:

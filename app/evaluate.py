@@ -51,13 +51,16 @@ def scenario_steps(case):
     return result
 
 
-def checkpoint_data(engine):
+def checkpoint_data(engine, *, mode: str = "offline"):
     with engine.connect() as connection:
         decision = (
             connection.execute(
                 text("""
-            SELECT label, confidence, provisional, policy_result, signals FROM decisions
-            ORDER BY conversation_version DESC, created_at DESC LIMIT 1
+            SELECT d.label, d.confidence, d.provisional, d.policy_result, d.signals,
+                   q.trace ->> 'error' AS run_error
+            FROM decisions d
+            LEFT JOIN qualification_runs q ON q.decision_id = d.id
+            ORDER BY d.conversation_version DESC, d.created_at DESC LIMIT 1
         """)
             )
             .mappings()
@@ -68,8 +71,14 @@ def checkpoint_data(engine):
         field: facts[field]["value"] if facts.get(field) else None
         for field in BUSINESS_FIELDS
     }
+    nonprediction = (
+        mode == "benchmark"
+        and decision is not None
+        and decision["provisional"]
+        and decision["run_error"] != "policy_hold"
+    )
     return {
-        "label": decision["label"] if decision else None,
+        "label": None if nonprediction else (decision["label"] if decision else None),
         "confidence": float(decision["confidence"]) if decision else None,
         "provisional": decision["provisional"] if decision else True,
         "checkpoint_action": decision["policy_result"]["action"] if decision else None,
@@ -106,7 +115,9 @@ def evaluate_case(case, provider, variant, pricing=None):
             qualifier=Qualifier(provider, usd_per_million=pricing),
             variant=variant,
             checkpoint=case["checkpoint"],
-            snapshot=lambda db: snapshot.update(checkpoint_data(db)),
+            snapshot=lambda db: snapshot.update(
+                checkpoint_data(db, mode=provider.mode)
+            ),
         )
         duration = round((perf_counter() - before) * 1000, 3)
         with engine.connect() as connection:

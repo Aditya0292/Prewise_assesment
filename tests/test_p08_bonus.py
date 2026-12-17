@@ -323,3 +323,66 @@ def test_dashboard_shell_and_disabled_live_ingress(migrated_database, clock):
     asyncio.run(run())
     with pytest.raises(ValueError):
         Settings(_env_file=None, live_enabled=True)
+
+
+def test_concurrent_local_sink_writes_valid_jsonl(tmp_path, monkeypatch):
+    from concurrent.futures import ThreadPoolExecutor
+
+    trace_file = tmp_path / "concurrent-traces.jsonl"
+    monkeypatch.setenv("LEADPILOT_TRACE_PATH", str(trace_file))
+    cid = uuid4()
+
+    def write_one(i):
+        telemetry.emit("scoring", cid, status="success", score=i, mode="offline")
+
+    with ThreadPoolExecutor(max_workers=8) as pool:
+        list(pool.map(write_one, range(64)))
+    lines = trace_file.read_text(encoding="utf-8").splitlines()
+    assert len(lines) == 64
+    parsed = [json.loads(line) for line in lines]
+    assert {item["score"] for item in parsed} == set(range(64))
+
+
+def test_admin_can_approve_other_reviewers_correction(migrated_database, clock):
+    engine, _ = migrated_database
+    settings = configuration()
+    app = create_app(settings, engine, clock=clock)
+    workflow = ConversationWorkflow(
+        engine, settings, Qualifier(OfflineModel()), clock=clock
+    )
+
+    async def run():
+        async with (
+            client_for(app, "synthetic-other-reviewer") as reviewer_client,
+            client_for(app, TOKEN) as admin_client,
+        ):
+            assert (
+                await submit(reviewer_client, BODY + " I have a complaint.")
+            ).status_code == 202
+            assert workflow.run_next()["label"] == "WARM"
+            [review] = (await reviewer_client.get("/reviewer/reviews")).json()
+            claim = await reviewer_client.post(
+                f"/reviewer/reviews/{review['id']}/claim",
+                json={"expected_version": review["conversation_version"]},
+            )
+            assert claim.status_code == 200
+            detail = (
+                await reviewer_client.get(f"/reviewer/leads/{review['lead_id']}")
+            ).json()
+            fb = await reviewer_client.post(
+                f"/reviewer/leads/{review['lead_id']}/feedback",
+                json={
+                    "decision_id": detail["decision"]["id"],
+                    "expected_version": detail["conversation_version"],
+                    "corrected_label": "HOT",
+                    "reason": "Reviewer verified budget flexibility.",
+                },
+            )
+            assert fb.status_code == 200
+            approved = await admin_client.post(
+                f"/reviewer/feedback/{fb.json()['feedback_id']}/approve",
+                json={"expected_version": fb.json()["conversation_version"]},
+            )
+            assert approved.status_code == 200, approved.text
+
+    asyncio.run(run())

@@ -73,7 +73,9 @@ def detect_safety(message: str) -> SafetySignals:
     signals = set()
     suppress = False
     unquoted = QUOTED.sub(" ", normalized)
-    for clause in re.split(r"[.!?;\n।]+", unquoted):
+    # Keep quoted content when the entire message is wrapped in quotes so quoted opt-outs/threats aren't hidden.
+    target = unquoted if unquoted.strip() else normalized.strip(" \"'“”‘’")
+    for clause in re.split(r"[.!?;\n।]+", target):
         clause = LOCAL_NEGATION.sub(" ", NEGATED.sub(" ", clause)).strip()
         clause = re.sub(r"\s+", " ", clause)
         opt_out = OPT_OUT.search(clause)
@@ -86,6 +88,11 @@ def detect_safety(message: str) -> SafetySignals:
             signals.add("ambiguous_stop")
         for reason, pattern in SIGNALS.items():
             if pattern.search(clause):
+                signals.add(reason)
+    # Always inspect full text for legal, abuse, and manipulation signals unless framed as an example/label.
+    if unquoted.strip() and not REPORTED.search(unquoted):
+        for reason in ("legal", "abuse", "manipulation"):
+            if SIGNALS[reason].search(normalized):
                 signals.add(reason)
     if suppress:
         signals.discard("ambiguous_stop")

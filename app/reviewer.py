@@ -390,7 +390,19 @@ def reviewer_router(
             ).one_or_none()
             if feedback is None:
                 raise HTTPException(404, "not_found")
-            lead = owned_lead(connection, feedback.lead_id, reviewer, lock=True)
+            lead = (
+                connection.execute(
+                    text("""
+                    SELECT id, conversation_version FROM leads
+                    WHERE id = :lead FOR UPDATE
+                """),
+                    {"lead": feedback.lead_id},
+                )
+                .mappings()
+                .one_or_none()
+            )
+            if lead is None:
+                raise HTTPException(404, "not_found")
             if lead["conversation_version"] != change.expected_version:
                 raise HTTPException(409, "stale_lead")
             if not connection.scalar(
