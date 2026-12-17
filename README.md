@@ -29,13 +29,9 @@ flowchart TD
 
 The authenticated reviewer workspace (`/dashboard`, loopback-only, strict CSP with zero inline scripts/styles and `textContent`-only rendering) provides a dark bento-grid operations view for claiming urgent reviews, inspecting rubric signal breakdowns and exact customer quotes, recording opt-outs, and comparing/promoting threshold policies.
 
-**Desktop Workspace (`1280×940`):**
-
 ![NextGen Lead Reviewer Dashboard — Desktop](docs/evidence/phase08-dashboard.png)
 
-**Mobile Responsive View (`390×844`):**
-
-![NextGen Lead Reviewer Dashboard — Mobile](docs/evidence/phase08-dashboard-mobile.png)
+*(See also the verified [390px mobile screenshot](docs/evidence/phase08-dashboard-mobile.png).)*
 
 ## Key Assumptions & Design Defenses
 
