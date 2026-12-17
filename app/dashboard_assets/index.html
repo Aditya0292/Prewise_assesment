@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>LeadPilot · Reviewer workspace</title>
+  <link rel="stylesheet" href="/dashboard/dashboard.css">
+  <script src="/dashboard/dashboard.js" defer></script>
+</head>
+<body>
+  <header class="mast"><div class="brand"><span class="mark">L</span><div><strong>LeadPilot</strong><span>Reviewer workspace</span></div></div><div class="account"><span id="mode" class="badge">Offline</span><button id="refresh" disabled>Refresh</button><button id="signout" disabled>Sign out</button></div></header>
+  <main>
+    <section id="login" class="login card"><h1>Reviewer access</h1><p>Enter your local reviewer token to open the workspace.</p><form id="login-form"><label for="token">Reviewer token</label><input id="token" type="password" autocomplete="off" required><button class="primary">Sign in</button></form></section>
+    <p id="status" role="status" aria-live="polite"></p>
+    <div id="workspace" hidden>
+      <div class="overview"><div><h1>Lead operations</h1><p id="freshness">Awaiting data</p></div><label class="filter" for="filter">State <select id="filter" aria-label="State"><option value="">All states</option><option>HUMAN_REVIEW</option><option>BOOKING</option><option>PARKED</option><option>SCORED</option><option>BOOKED</option></select></label></div>
+      <div class="metrics"><article class="card"><span>Owned leads</span><strong id="lead-count">—</strong></article><article class="card"><span>Open reviews</span><strong id="review-count">—</strong></article><article class="card"><span>Failed jobs</span><strong id="job-count">—</strong></article><article class="card"><span>Active rubric</span><strong id="policy-name">—</strong></article></div>
+      <div class="grid"><div class="column"><section class="card panel"><h2>Review queue</h2><div id="reviews"></div></section><section class="card panel"><h2>My leads</h2><div id="leads"></div></section><section class="card panel"><h2>Failed jobs</h2><div id="jobs"></div></section></div><section class="card panel detail"><h2>Lead details</h2><div id="detail"><p class="empty">Choose a lead or claim a review to inspect the conversation.</p></div></section></div>
+      <div class="grid lower"><section class="card panel"><h2>Synthetic evaluation</h2><div id="evaluation"></div></section><section id="policy-panel" class="card panel" hidden><h2>Policy comparison</h2><p>Compare thresholds on approved development corrections.</p><form id="policy-form"><label>Warm minimum <input id="warm" type="number" value="40" min="1" max="99" required></label><label>Hot minimum <input id="hot" type="number" value="75" min="2" max="100" required></label><button class="primary">Compare candidate</button></form><div id="comparison"></div></section></div>
+    </div>
+  </main>
+</body>
+</html>
