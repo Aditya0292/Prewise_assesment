@@ -7,15 +7,161 @@
   <script src="/dashboard/dashboard.js" defer></script>
 </head>
 <body>
-  <header class="mast"><div class="brand"><span class="mark">L</span><div><strong>LeadPilot</strong><span>Reviewer workspace</span></div></div><div class="account"><span id="mode" class="badge">Offline</span><button id="refresh" disabled>Refresh</button><button id="signout" disabled>Sign out</button></div></header>
+  <header class="mast">
+    <div class="brand">
+      <svg class="grid-mark" viewBox="0 0 18 18" aria-hidden="true">
+        <rect x="0" y="0" width="4" height="4"/><rect x="7" y="0" width="4" height="4"/><rect x="14" y="0" width="4" height="4"/>
+        <rect x="0" y="7" width="4" height="4"/><rect x="7" y="7" width="4" height="4"/><rect x="14" y="7" width="4" height="4"/>
+        <rect x="0" y="14" width="4" height="4"/><rect x="7" y="14" width="4" height="4"/><rect x="14" y="14" width="4" height="4"/>
+      </svg>
+      <div><strong>LEADPILOT</strong><span>REVIEWER WORKSPACE</span></div>
+    </div>
+    <div class="ticker" aria-label="System summary">
+      <div class="tick"><span class="tick-k">MODE</span><span id="mode" class="badge">Offline</span></div>
+      <div class="tick"><span class="tick-k">RUBRIC</span><strong id="tick-rubric" class="tick-v">—</strong></div>
+      <div class="tick"><span class="tick-k">BANDS</span><strong id="tick-thresholds" class="tick-v">—</strong></div>
+      <div class="tick"><span class="tick-k">ACCURACY</span><strong id="tick-eval" class="tick-v">—</strong></div>
+      <div class="tick"><span class="tick-k">HOT RECALL</span><strong id="tick-recall" class="tick-v">—</strong></div>
+    </div>
+    <div class="account">
+      <span id="reviewer-chip" class="reviewer-chip">GUEST</span>
+      <button id="refresh" disabled>Refresh</button>
+      <button id="signout" disabled>Sign out</button>
+    </div>
+  </header>
+
   <main>
-    <section id="login" class="login card"><h1>Reviewer access</h1><p>Enter your local reviewer token to open the workspace.</p><form id="login-form"><label for="token">Reviewer token</label><input id="token" type="password" autocomplete="off" required><button class="primary">Sign in</button></form></section>
+    <section id="login" class="login card">
+      <span class="kicker">ACCESS GATE</span>
+      <h1>Reviewer access</h1>
+      <p>Enter your local reviewer token to open the workspace.</p>
+      <form id="login-form">
+        <label for="token">Reviewer token</label>
+        <input id="token" type="password" autocomplete="off" required>
+        <button class="primary">Sign in</button>
+      </form>
+    </section>
+
     <p id="status" role="status" aria-live="polite"></p>
+
     <div id="workspace" hidden>
-      <div class="overview"><div><h1>Lead operations</h1><p id="freshness">Awaiting data</p></div><label class="filter" for="filter">State <select id="filter" aria-label="State"><option value="">All states</option><option>HUMAN_REVIEW</option><option>BOOKING</option><option>PARKED</option><option>SCORED</option><option>BOOKED</option></select></label></div>
-      <div class="metrics"><article class="card"><span>Owned leads</span><strong id="lead-count">—</strong></article><article class="card"><span>Open reviews</span><strong id="review-count">—</strong></article><article class="card"><span>Failed jobs</span><strong id="job-count">—</strong></article><article class="card"><span>Active rubric</span><strong id="policy-name">—</strong></article></div>
-      <div class="grid"><div class="column"><section class="card panel"><h2>Review queue</h2><div id="reviews"></div></section><section class="card panel"><h2>My leads</h2><div id="leads"></div></section><section class="card panel"><h2>Failed jobs</h2><div id="jobs"></div></section></div><section class="card panel detail"><h2>Lead details</h2><div id="detail"><p class="empty">Choose a lead or claim a review to inspect the conversation.</p></div></section></div>
-      <div class="grid lower"><section class="card panel"><h2>Synthetic evaluation</h2><div id="evaluation"></div></section><section id="policy-panel" class="card panel" hidden><h2>Policy comparison</h2><p>Compare thresholds on approved development corrections.</p><form id="policy-form"><label>Warm minimum <input id="warm" type="number" value="40" min="1" max="99" required></label><label>Hot minimum <input id="hot" type="number" value="75" min="2" max="100" required></label><button class="primary">Compare candidate</button></form><div id="comparison"></div></section></div>
+      <div class="overview">
+        <div>
+          <h1>Lead operations</h1>
+          <p id="freshness">Awaiting data</p>
+        </div>
+        <label class="filter" for="filter">State
+          <select id="filter" aria-label="State">
+            <option value="">All states</option>
+            <option>HUMAN_REVIEW</option>
+            <option>BOOKING</option>
+            <option>PARKED</option>
+            <option>SCORED</option>
+            <option>BOOKED</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="bento">
+        <div class="bento-col bento-left">
+          <article class="card tile tile-slate kpi-tile">
+            <div class="tile-head"><span class="kicker">OPEN REVIEWS</span><span class="dots-v">⋮</span></div>
+            <div class="kpi-row"><strong id="review-count" class="kpi-num">—</strong><span class="kpi-denom">/ QUEUE</span></div>
+          </article>
+
+          <article class="card tile kpi-tile">
+            <div class="tile-head"><span class="kicker">OWNED LEADS</span><span class="dots-v">⋮</span></div>
+            <div class="kpi-row"><strong id="lead-count" class="kpi-num">—</strong><span class="kpi-denom">/ CRM</span></div>
+          </article>
+
+          <section class="card tile panel list-tile">
+            <div class="tile-head"><h2>Review queue</h2><span class="circle-arrow" aria-hidden="true">↗</span></div>
+            <div id="reviews"></div>
+          </section>
+        </div>
+
+        <div class="bento-col bento-mid">
+          <section class="card tile panel list-tile">
+            <div class="tile-head"><h2>My leads</h2><span class="dots-v">⋮</span></div>
+            <div id="leads"></div>
+          </section>
+
+          <article class="card tile tile-slate editorial-tile">
+            <svg class="geo-art" viewBox="0 0 140 140" aria-hidden="true">
+              <circle cx="95" cy="30" r="64" fill="none" stroke="currentColor" stroke-width="1"/>
+              <line x1="25" y1="0" x2="105" y2="95" stroke="currentColor" stroke-width="1"/>
+              <line x1="95" y1="0" x2="95" y2="94" stroke="currentColor" stroke-width="1"/>
+              <line x1="31" y1="30" x2="140" y2="30" stroke="currentColor" stroke-width="1"/>
+            </svg>
+            <div class="editorial-copy">
+              <span class="editorial-title">DETERMINISTIC GUARDRAILS</span>
+              <p>CONSENT COMMITS BEFORE AI. VERIFIED IDENTITY KEYS PREVENT MERGE DRIFT. LEASED OUTBOX RECHECKS AT DISPATCH.</p>
+              <div class="pager-dots" aria-hidden="true"><span class="dot active"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
+            </div>
+          </article>
+        </div>
+
+        <div class="bento-col bento-right">
+          <section class="card tile panel wide-tile">
+            <div class="tile-head">
+              <h2>Synthetic evaluation</h2>
+              <span class="kicker">OFFLINE HELD-OUT</span>
+            </div>
+            <div class="eval-grid">
+              <div>
+                <strong id="eval-headline" class="kpi-num">—</strong>
+                <div id="evaluation" class="eval-list"></div>
+              </div>
+              <div id="eval-chart" class="chart-wrap" aria-hidden="true"></div>
+            </div>
+          </section>
+
+          <div class="bento-split">
+            <section class="card tile panel usage-tile">
+              <div class="tile-head">
+                <span class="kicker">ACTIVE RUBRIC &amp; JOBS</span>
+              </div>
+              <div class="kpi-row"><strong id="job-count" class="kpi-num">—</strong><span class="kpi-denom">/ FAILED JOBS</span></div>
+              <div class="policy-line"><span class="kicker">RUBRIC</span><strong id="policy-name" class="policy-tag">—</strong></div>
+              <svg class="bar-track" viewBox="0 0 200 6" preserveAspectRatio="none" aria-hidden="true">
+                <rect x="0" y="0" width="200" height="6" class="track-bg"/>
+                <rect id="rubric-bar" x="0" y="0" width="110" height="6" class="track-fill"/>
+              </svg>
+              <h3 class="subhead">Failed jobs</h3>
+              <div id="jobs"></div>
+            </section>
+
+            <article class="card tile panel ring-tile">
+              <div class="ring-wrap">
+                <svg class="ring-svg" viewBox="0 0 160 160" aria-hidden="true">
+                  <circle cx="80" cy="80" r="64" class="ring-bg"/>
+                  <circle id="ring-progress" cx="80" cy="80" r="64" class="ring-fg" stroke-dasharray="402.12" stroke-dashoffset="0"/>
+                </svg>
+                <div class="ring-center">
+                  <strong id="ring-value" class="ring-num">—</strong>
+                  <span id="ring-label" class="kicker">HOT RECALL</span>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <section id="policy-panel" class="card tile tile-stone panel" hidden>
+            <div class="tile-head"><h2>Policy comparison</h2><span class="circle-arrow dark" aria-hidden="true">↗</span></div>
+            <p>Compare thresholds on approved development corrections.</p>
+            <form id="policy-form">
+              <label>Warm minimum <input id="warm" type="number" value="40" min="1" max="99" required></label>
+              <label>Hot minimum <input id="hot" type="number" value="75" min="2" max="100" required></label>
+              <button class="primary">Compare candidate</button>
+            </form>
+            <div id="comparison"></div>
+          </section>
+        </div>
+      </div>
+
+      <section class="card tile panel detail">
+        <div class="tile-head"><h2>Lead details</h2><span class="kicker">EVIDENCE · FEEDBACK · CONVERSATION</span></div>
+        <div id="detail"><p class="empty">Choose a lead or claim a review to inspect the conversation.</p></div>
+      </section>
     </div>
   </main>
 </body>
