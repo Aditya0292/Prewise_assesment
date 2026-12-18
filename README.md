@@ -92,7 +92,7 @@ Run `uv run --locked python -m app.converse run-one` to qualify and route a pend
 4. [Scoring rubric](docs/scoring-rubric.md).
 5. [Evaluation report and real-model commands](docs/evaluation.md), [offline held-out Markdown](docs/evidence/evaluation/corrected-heldout/report.md), [real-model dev Markdown](docs/evidence/evaluation/benchmark-dev/report.md), [real-model dev JSON](docs/evidence/evaluation/benchmark-dev/report.json), and [benchmark](benchmark/README.md).
 6. [Mini PRD](docs/mini-prd.md).
-7. [4:40 demo script](docs/demo.md) and [exact synthetic inputs](examples/demo.jsonl). Video pending.
+7. [4:40 demo script](docs/demo.md), [exact synthetic inputs](examples/demo.jsonl), and [recorded walkthrough video](https://drive.google.com/file/d/1uwSMsIWQYKGIzq-qgBpmxg6JoeUjDqFo/view?usp=sharing).
 8. [Reflection](docs/reflection.md).
 
 The [30-minute interview walkthrough](docs/walkthrough.md) includes the AI assistance disclosure: AI coding assistance was used to design, implement, test, and document the repository under human-reviewed contracts, local PostgreSQL integration tests, and independent scenario verification.
